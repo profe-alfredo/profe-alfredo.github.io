@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitAI | Tu Coach Personal</title>
+
+<style>
+:root {
+ --verde:#39ff88;
+ --verde2:#00c978;
+ --negro:#080c0a;
+ --tarjeta:#141d18;
+ --borde:#293b30;
+ --blanco:#f3fff7;
+ --gris:#a9b9ad;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+ font-family:Arial,sans-serif;
+ background:var(--negro);
+ color:var(--blanco);
+ min-height:100vh;
+}
+
+header {
+ text-align:center;
+ padding:45px 20px;
+ background:linear-gradient(135deg,#071c11,#123e25,#071c11);
+ border-bottom:2px solid var(--verde);
+}
+
+.logo {font-size:55px}
+
+header h1 {
+ font-size:46px;
+ color:var(--verde);
+ letter-spacing:2px;
+ margin:10px;
+}
+
+header p {color:#c2d8c9;margin:8px}
+
+.navegacion {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:15px;
+ background:#101712;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.navegacion a {
+ color:var(--verde);
+ text-decoration:none;
+ padding:10px 15px;
+ border:1px solid var(--borde);
+ border-radius:10px;
+ font-size:14px;
+}
+
+.navegacion a:hover {
+ background:var(--verde);
+ color:#07100a;
+}
+
+.contenedor {
+ max-width:900px;
+ margin:30px auto;
+ padding:15px;
+}
+
+.tarjeta {
+ background:var(--tarjeta);
+ border:1px solid var(--borde);
+ border-radius:18px;
+ padding:25px;
+ margin-bottom:25px;
+ box-shadow:0 8px 25px #0006;
+}
+
+h2 {
+ color:var(--verde);
+ margin-bottom:18px;
+}
+
+h3 {
+ color:var(--verde);
+ margin:15px 0;
+}
+
+.descripcion {
+ color:var(--gris);
+ line-height:1.7;
+ margin-bottom:15px;
+}
+
+label {
+ display:block;
+ margin:16px 0 8px;
+ font-weight:bold;
+}
+
+input,select,textarea {
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #3d5746;
+ background:#0b120e;
+ color:white;
+ font-size:15px;
+}
+
+textarea {resize:vertical}
+
+input:focus,select:focus,textarea:focus {
+ outline:2px solid var(--verde);
+}
+
+button {
+ width:100%;
+ padding:15px;
+ margin-top:18px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(100deg,var(--verde),var(--verde2));
+ color:#06140b;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.25s;
+}
+
+button:hover {
+ transform:translateY(-2px);
+ filter:brightness(1.1);
+}
+
+.secundario {
+ background:#24352a;
+ color:var(--verde);
+ border:1px solid var(--verde);
+}
+
+#resultado,#seguimiento {display:none}
+
+.etiqueta {
+ display:inline-block;
+ background:#1d3827;
+ border:1px solid #386b48;
+ color:var(--verde);
+ padding:8px 12px;
+ margin:4px;
+ border-radius:20px;
+ font-size:13px;
+}
+
+.dia,.comida,.registro {
+ background:#1c2920;
+ padding:17px;
+ margin:13px 0;
+ border-radius:12px;
+ border-left:4px solid var(--verde);
+ line-height:1.7;
+}
+
+.ejercicio,.alimento {
+ background:#26362b;
+ padding:12px;
+ border-radius:8px;
+ margin:9px 0;
+ line-height:1.7;
+}
+
+.ejercicio strong,.alimento strong {
+ color:var(--verde);
+}
+
+.nota {
+ background:#34301a;
+ border-left:4px solid #e6c65c;
+ padding:15px;
+ border-radius:8px;
+ margin-top:15px;
+ line-height:1.7;
+ color:#ffe9a4;
+}
+
+.exito {
+ background:#153d28;
+ border:1px solid var(--verde);
+ padding:15px;
+ border-radius:10px;
+ margin:12px 0;
+}
+
+.separador {
+ border:0;
+ border-top:1px solid var(--borde);
+ margin:25px 0;
+}
+
+.estadistica {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:15px 0;
+}
+
+.estadistica div {
+ background:#1c2920;
+ padding:15px 8px;
+ text-align:center;
+ border-radius:10px;
+}
+
+.estadistica strong {
+ display:block;
+ font-size:25px;
+ color:var(--verde);
+}
+
+footer {
+ text-align:center;
+ padding:35px;
+ color:var(--gris);
+}
+
+@media(max-width:600px) {
+ header h1 {font-size:35px}
+ .tarjeta {padding:18px}
+ .estadistica {grid-template-columns:1fr 1fr}
+}
+
+@media print {
+ body {background:white;color:black}
+ header,.navegacion,footer,#formulario,
+ #seguimiento,.no-print {display:none!important}
+ .tarjeta,.dia,.comida,.ejercicio,.alimento {
+ background:white;color:black;border:1px solid #aaa;
+ box-shadow:none;
+ }
+ h2,h3 {color:#168a42}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">💪</div>
+ <h1>FITAI</h1>
+ <p>YOUR PERSONAL AI FITNESS COACH</p>
+ <p>Entrenamiento, nutrición y progreso en un solo lugar.</p>
+</header>
+
+<nav class="navegacion">
+ <a href="#formulario">Mi perfil</a>
+ <a href="#resultado">Mi plan</a>
+ <a href="#seguimiento">Mi progreso</a>
+</nav>
+
+<main class="contenedor">
+
+<!-- PERFIL -->
+
+<section class="tarjeta" id="formulario">
+
+<h2>👤 CREA TU PERFIL</h2>
+
+<p class="descripcion">
+Cuéntanos sobre ti para crear una propuesta de entrenamiento y alimentación.
+</p>
+
+<form id="datos">
+
+<h3>Información personal</h3>
+
+<label>Nombre</label>
+<input id="nombre" maxlength="50" required placeholder="Tu nombre">
+
+<label>Edad</label>
+<input type="number" id="edad" min="13" max="100" required>
+
+<label>Estatura (cm)</label>
+<input type="number" id="estatura" min="100" max="230" required>
+
+<label>Peso actual (kg)</label>
+<input type="number" id="peso" min="30" max="300" step="0.1" required>
+
+<h3>Objetivos fitness</h3>
+
+<label>¿Cuál es tu objetivo?</label>
+<select id="objetivo" required>
+<option value="">Selecciona</option>
+<option value="musculo">Ganar músculo</option>
+<option value="fuerza">Aumentar fuerza</option>
+<option value="resistencia">Mejorar resistencia</option>
+<option value="salud">Mejorar condición física</option>
+<option value="composicion">Mejorar composición corporal</option>
+</select>
+
+<label>Nivel de experiencia</label>
+<select id="nivel" required>
+<option value="">Selecciona</option>
+<option value="principiante">Principiante</option>
+<option value="intermedio">Intermedio</option>
+<option value="avanzado">Avanzado</option>
+</select>
+
+<label>Días disponibles para entrenar</label>
+<select id="dias" required>
+<option value="">Selecciona</option>
+<option value="2">2 días</option>
+<option value="3">3 días</option>
+<option value="4">4 días</option>
+<option value="5">5 días</option>
+<option value="6">6 días</option>
+</select>
+
+<label>Tiempo disponible</label>
+<select id="tiempo" required>
+<option value="">Selecciona</option>
+<option value="20">20 minutos</option>
+<option value="30">30 minutos</option>
+<option value="45">45 minutos</option>
+<option value="60">60 minutos</option>
+<option value="90">90 minutos</option>
+</select>
+
+<label>Equipo disponible</label>
+<select id="equipo" required>
+<option value="">Selecciona</option>
+<option value="ninguno">Peso corporal</option>
+<option value="mancuernas">Mancuernas</option>
+<option value="bandas">Bandas elásticas</option>
+<option value="gimnasio">Gimnasio completo</option>
+<option value="mixto">Varios equipos</option>
+</select>
+
+<label>¿Tienes alguna lesión?</label>
+<select id="lesion" required>
+<option value="no">No</option>
+<option value="si">Sí</option>
+</select>
+
+<hr class="separador">
+
+<h3>🥗 Información alimenticia</h3>
+
+<label>¿Cuántas comidas haces al día?</label>
+<select id="comidas" required>
+<option value="3">3 comidas</option>
+<option value="4">4 comidas</option>
+<option value="5">5 comidas</option>
+</select>
+
+<label>Tipo de alimentación</label>
+<select id="tipo" required>
+<option value="normal">Omnívora</option>
+<option value="vegetariana">Vegetariana</option>
+<option value="vegana">Vegana</option>
+</select>
+
+<label>¿Qué alimentos no puedes consumir por alergia?</label>
+<input id="alergias" placeholder="Ej. leche, huevo, cacahuate...">
+
+<label>¿Qué alimentos no te gustan?</label>
+<input id="gustos" placeholder="Ej. pescado, brócoli...">
+
+<label>Presupuesto para alimentación</label>
+<select id="presupuesto">
+<option value="bajo">Económico</option>
+<option value="medio">Moderado</option>
+<option value="alto">Flexible</option>
+</select>
+
+<label>Actividad durante el día</label>
+<select id="actividad">
+<option value="baja">Poca actividad</option>
+<option value="media">Actividad moderada</option>
+<option value="alta">Muy activo</option>
+</select>
+
+<label>¿Tienes alguna condición médica que afecte tu alimentación?</label>
+<select id="condicion">
+<option value="no">No</option>
+<option value="si">Sí / No estoy seguro</option>
+</select>
+
+<button type="submit">⚡ CREAR MI PLAN</button>
+
+</form>
+</section>
+
+<!-- RESULTADOS -->
+
+<section class="tarjeta" id="resultado">
+
+<h2>🔥 TU PLAN PERSONALIZADO</h2>
+
+<div id="perfil"></div>
+
+<hr class="separador">
+
+<h2>🏋️ ENTRENAMIENTO</h2>
+<div id="rutina"></div>
+
+<hr class="separador">
+
+<h2>🥗 ALIMENTACIÓN</h2>
+<div id="dieta"></div>
+
+<button onclick="window.print()" class="no-print">
+📄 GUARDAR MI PLAN EN PDF
+</button>
+
+<button onclick="otraRutina()" class="secundario no-print">
+🔄 GENERAR OTRA RUTINA
+</button>
+
+</section>
+
+<!-- SEGUIMIENTO -->
+
+<section class="tarjeta" id="seguimiento">
+
+<h2>📈 MI PROGRESO SEMANAL</h2>
+
+<p class="descripcion">
+Registra cómo te fue durante tus entrenamientos.
+Tus registros se guardan en este navegador.
+</p>
+
+<div class="estadistica">
+<div>
+<strong id="total">0</strong>
+<small>Registros</small>
+</div>
+<div>
+<strong id="entrenados">0</strong>
+<small>Entrenamientos</small>
+</div>
+<div>
+<strong id="energiaMedia">-</strong>
+<small>Energía media</small>
+</div>
+</div>
+
+<form id="registroForm">
+
+<label>Fecha</label>
+<input type="date" id="fecha" required>
+
+<label>¿Entrenaste hoy?</label>
+<select id="completado">
+<option value="si">Sí</option>
+<option value="no">No</option>
+</select>
+
+<label>¿Cómo estuvo tu energía?</label>
+<select id="energia">
+<option value="1">1 - Muy baja</option>
+<option value="2">2 - Baja</option>
+<option value="3">3 - Normal</option>
+<option value="4">4 - Buena</option>
+<option value="5">5 - Excelente</option>
+</select>
+
+<label>¿Cómo te sentiste?</label>
+<textarea id="observaciones" rows="3"
+placeholder="Ej. Me sentí con energía, mejoré mi técnica..."></textarea>
+
+<button type="submit">GUARDAR MI PROGRESO</button>
+
+</form>
+
+<h3>Mis registros</h3>
+<div id="historial"></div>
+
+<button class="secundario" onclick="borrarRegistros()">
+Borrar historial
+</button>
+
+</section>
+
+</main>
+
+<footer>
+<h3>🟢 FITAI</h3>
+<p>DISCIPLINA • CONSTANCIA • PROGRESO</p>
+<p>© 2026 FitAI</p>
+<p>Planes orientativos, no sustituyen asesoramiento profesional.</p>
+</footer>
+
+<script>
+
+// =================================
+// EJERCICIOS
+// =================================
+
+const ejercicios = {
+
+pecho:[
+["Flexiones","ninguno","8-12"],
+["Flexiones inclinadas","ninguno","8-12"],
+["Press con mancuernas","mancuernas","10-12"],
+["Aperturas con mancuernas","mancuernas","10-12"],
+["Press de pecho","gimnasio","10-12"],
+["Press con banda","bandas","10-12"]
+],
+
+espalda:[
+["Superman","ninguno","10-12"],
+["Remo con mancuerna","mancuernas","10-12"],
+["Jalón al pecho","gimnasio","10-12"],
+["Remo sentado","gimnasio","10-12"],
+["Remo con banda","bandas","10-12"]
+],
+
+piernas:[
+["Sentadillas","ninguno","10-15"],
+["Zancadas","ninguno","8-10"],
+["Puente de glúteos","ninguno","12-15"],
+["Sentadilla con mancuernas","mancuernas","10-12"],
+["Peso muerto con mancuernas","mancuernas","10-12"],
+["Prensa de piernas","gimnasio","10-12"],
+["Sentadilla con banda","bandas","10-12"]
+],
+
+hombros:[
+["Flexiones en pared","ninguno","10-12"],
+["Elevaciones laterales","mancuernas","10-12"],
+["Press de hombros","mancuernas","10-12"],
+["Elevaciones con banda","bandas","10-12"]
+],
+
+brazos:[
+["Flexiones cerradas adaptadas","ninguno","8-10"],
+["Curl de bíceps","mancuernas","10-12"],
+["Extensión de tríceps","mancuernas","10-12"],
+["Curl en polea","gimnasio","10-12"],
+["Curl con banda","bandas","10-12"]
+],
+
+abdomen:[
+["Plancha","ninguno","15-30 segundos"],
+["Dead bug","ninguno","8-10"],
+["Bird dog","ninguno","8-10"],
+["Crunch abdominal","ninguno","10-12"]
+]
+
+};
+
+// =================================
+// DIVISIÓN SEMANAL
+// =================================
+
+const planes = {
+
+2:[
+["Cuerpo completo A",["pecho","espalda","piernas","abdomen"]],
+["Cuerpo completo B",["piernas","hombros","brazos","abdomen"]]
+],
+
+3:[
+["Cuerpo completo A",["pecho","espalda","piernas","abdomen"]],
+["Cuerpo completo B",["piernas","hombros","brazos","abdomen"]],
+["Cuerpo completo C",["pecho","espalda","piernas","abdomen"]]
+],
+
+4:[
+["Tren superior A",["pecho","espalda","brazos"]],
+["Tren inferior A",["piernas","abdomen"]],
+["Tren superior B",["hombros","espalda","pecho"]],
+["Tren inferior B",["piernas","abdomen"]]
+],
+
+5:[
+["Tren superior",["pecho","espalda","brazos"]],
+["Piernas",["piernas","abdomen"]],
+["Cuerpo completo",["pecho","espalda","piernas"]],
+["Tren superior",["hombros","brazos","espalda"]],
+["Piernas y abdomen",["piernas","abdomen"]]
+],
+
+6:[
+["Empuje",["pecho","hombros","brazos"]],
+["Tracción",["espalda","brazos","abdomen"]],
+["Piernas",["piernas","abdomen"]],
+["Empuje",["pecho","hombros","brazos"]],
+["Tracción",["espalda","brazos"]],
+["Piernas",["piernas","abdomen"]]
+]
+
+};
+
+// =================================
+// UTILIDADES
+// =================================
+
+function escapar(t){
+return String(t).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function aleatorios(lista,n){
+let copia=[...lista];
+for(let i=copia.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[copia[i],copia[j]]=[copia[j],copia[i]];
+}
+return copia.slice(0,n);
+}
+
+function filtrar(grupo,equipo){
+return ejercicios[grupo].filter(e=>{
+if(equipo==="ninguno")return e[1]==="ninguno";
+if(equipo==="mancuernas")return ["ninguno","mancuernas"].includes(e[1]);
+if(equipo==="bandas")return ["ninguno","bandas"].includes(e[1]);
+if(equipo==="gimnasio")return true;
+return true;
+});
+}
+
+// =================================
+// RECOPILAR PERFIL
+// =================================
+
+let perfilActual=null;
+
+document.getElementById("datos").addEventListener("submit",e=>{
+e.preventDefault();
+
+let p={
+nombre:document.getElementById("nombre").value.trim(),
+edad:+document.getElementById("edad").value,
+estatura:+document.getElementById("estatura").value,
+peso:+document.getElementById("peso").value,
+objetivo:document.getElementById("objetivo").value,
+nivel:document.getElementById("nivel").value,
+dias:+document.getElementById("dias").value,
+tiempo:+document.getElementById("tiempo").value,
+equipo:document.getElementById("equipo").value,
+lesion:document.getElementById("lesion").value,
+comidas:+document.getElementById("comidas").value,
+tipo:document.getElementById("tipo").value,
+alergias:document.getElementById("alergias").value,
+gustos:document.getElementById("gustos").value,
+presupuesto:document.getElementById("presupuesto").value,
+actividad:document.getElementById("actividad").value,
+condicion:document.getElementById("condicion").value
+};
+
+if(!p.nombre || p.edad<13 || p.edad>100 ||
+p.estatura<100 || p.estatura>230 ||
+p.peso<30 || p.peso>300){
+alert("Revisa tus datos.");
+return;
+}
+
+if(p.lesion==="si"){
+alert("Consulta con un profesional para adaptar el entrenamiento a tu lesión.");
+return;
+}
+
+perfilActual=p;
+mostrarPlan(p);
+
+});
+
+// =================================
+// GENERAR ENTRENAMIENTO
+// =================================
+
+function crearRutina(p){
+
+let dias=planes[p.dias];
+let series=p.nivel==="principiante"?2:3;
+let cantidad=p.tiempo<=20?2:p.tiempo<=30?3:p.tiempo<=45?4:5;
+
+if(p.edad<18){
+series=2;
+cantidad=Math.min(cantidad,3);
+}
+
+let html="";
+
+dias.forEach((dia,i)=>{
+
+html+=`<div class="dia">
+<h3>📅 Día ${i+1}: ${dia[0]}</h3>`;
+
+let grupos=dia[1];
+
+grupos.forEach(grupo=>{
+
+let lista=filtrar(grupo,p.equipo);
+let seleccion=aleatorios(lista,1);
+
+seleccion.forEach(e=>{
+
+html+=`
+<div class="ejercicio">
+<strong>${escapar(e[0])}</strong><br>
+Series: ${series}<br>
+Repeticiones: ${e[2]}<br>
+Descanso: 60-120 segundos
+</div>`;
+
+});
+
+});
+
+html+="</div>";
+
+});
+
+return html;
+
+}
+
+// =================================
+// BASE DE ALIMENTOS
+// =================================
+
+const menus={
+
+normal:{
+desayuno:[
+{n:"Avena con leche, plátano y huevo",t:["leche","plátano","huevo"]},
+{n:"Yogur natural con fruta y avena",t:["leche","yogur"]},
+{n:"Huevos con frijoles y tortillas",t:["huevo","frijoles"]}
+],
+comida:[
+{n:"Pollo con arroz y verduras",t:["pollo","arroz"]},
+{n:"Pescado con papa y ensalada",t:["pescado","papa"]},
+{n:"Carne con tortillas y verduras",t:["carne","tortillas"]},
+{n:"Lentejas con arroz y verduras",t:["lentejas","arroz"]}
+],
+cena:[
+{n:"Quesadillas con frijoles",t:["queso","frijoles"]},
+{n:"Tostadas de pollo y aguacate",t:["pollo","aguacate"]},
+{n:"Sándwich de huevo y verduras",t:["huevo","pan"]}
+],
+snack:[
+{n:"Yogur y fruta",t:["leche","yogur"]},
+{n:"Plátano y crema de cacahuate",t:["cacahuate","plátano"]},
+{n:"Leche y avena",t:["leche","avena"]}
+]
+},
+
+vegetariana:{
+desayuno:[
+{n:"Avena con leche y fruta",t:["leche","avena"]},
+{n:"Huevos con frijoles y tortillas",t:["huevo","frijoles"]},
+{n:"Yogur con fruta y avena",t:["leche","yogur"]}
+],
+comida:[
+{n:"Lentejas con arroz y verduras",t:["lentejas","arroz"]},
+{n:"Tacos de frijoles con queso",t:["frijoles","queso"]},
+{n:"Garbanzos con papa y ensalada",t:["garbanzos","papa"]}
+],
+cena:[
+{n:"Quesadillas con verduras",t:["queso"]},
+{n:"Tostadas de frijoles y aguacate",t:["frijoles","aguacate"]},
+{n:"Tortilla de huevo con verduras",t:["huevo"]}
+],
+snack:[
+{n:"Yogur y fruta",t:["leche","yogur"]},
+{n:"Nueces y fruta",t:["nueces"]},
+{n:"Leche con avena",t:["leche","avena"]}
+]
+},
+
+vegana:{
+desayuno:[
+{n:"Avena con bebida de soya fortificada",t:["soya","avena"]},
+{n:"Pan integral con crema de cacahuate",t:["pan","cacahuate"]},
+{n:"Tofu revuelto con tortillas",t:["tofu","soya"]}
+],
+comida:[
+{n:"Lentejas con arroz y verduras",t:["lentejas","arroz"]},
+{n:"Frijoles con tortillas y aguacate",t:["frijoles","aguacate"]},
+{n:"Garbanzos con papa y ensalada",t:["garbanzos","papa"]}
+],
+cena:[
+{n:"Tacos de tofu con verduras",t:["tofu","soya"]},
+{n:"Tostadas de frijoles y aguacate",t:["frijoles","aguacate"]},
+{n:"Ensalada de garbanzos",t:["garbanzos"]}
+],
+snack:[
+{n:"Fruta y nueces",t:["nueces"]},
+{n:"Yogur de soya fortificado",t:["soya"]},
+{n:"Pan integral con crema de cacahuate",t:["pan","cacahuate"]}
+]
+}
+
+};
+
+// =================================
+// PERSONALIZACIÓN DE ALIMENTACIÓN
+// =================================
+
+function generarDieta(p){
+
+let menu=menus[p.tipo];
+
+let preferencias=(p.alergias+" "+p.gustos).toLowerCase();
+
+let sinonimos={
+leche:["leche","lacteos","lácteos","yogur","queso"],
+huevo:["huevo","huevos"],
+cacahuate:["cacahuate","cacahuete","mani","maní"],
+pescado:["pescado","atun","atún"],
+soya:["soya","soja","tofu"],
+nueces:["nueces","frutos secos"],
+gluten:["gluten","trigo","pan"],
+pollo:["pollo"],
+carne:["carne","res"]
+};
+
+let evitar=[];
+
+Object.keys(sinonimos).forEach(k=>{
+if(sinonimos[k].some(v=>preferencias.includes(v))){
+evitar.push(k);
+}
+});
+
+function seguro(comida){
+return !comida.t.some(t=>{
+return evitar.some(e=>
+(sinonimos[e]||[e]).includes(t)
+);
+});
+}
+
+let categorias=[
+["Desayuno",menu.desayuno],
+["Comida",menu.comida],
+["Cena",menu.cena],
+["Merienda",menu.snack],
+["Colación",menu.snack]
+];
+
+let numero=p.comidas;
+let html="";
+let sinOpciones=false;
+
+for(let i=0;i<numero;i++){
+
+let disponibles=categorias[i][1].filter(seguro);
+
+if(disponibles.length===0){
+sinOpciones=true;
+html+=`
+<div class="comida">
+<h3>${categorias[i][0]}</h3>
+<p>No hay opciones disponibles con los filtros actuales. Se necesita revisar el menú manualmente.</p>
+</div>`;
+continue;
+}
+
+let comida=disponibles[Math.floor(Math.random()*disponibles.length)];
+
+html+=`
+<div class="comida">
+<h3>🍽️ ${categorias[i][0]}</h3>
+<div class="alimento">
+<strong>${escapar(comida.n)}</strong>
+</div>
+</div>`;
+
+}
+
+// Recomendaciones según objetivo
+
+let recomendaciones={
+musculo:[
+"Incluye alimentos ricos en proteína en tus comidas.",
+"Combina fuentes de proteína con carbohidratos para apoyar el entrenamiento.",
+"Come suficiente y deja tiempo para recuperarte."
+],
+fuerza:[
+"Mantén comidas completas y variadas.",
+"Incluye proteínas y carbohidratos en tu alimentación.",
+"Evita entrenar con hambre o sin energía."
+],
+resistencia:[
+"Incluye avena, arroz, papa, tortillas y fruta como fuentes de energía.",
+"Combina carbohidratos con proteína.",
+"Presta atención a la hidratación."
+],
+salud:[
+"Come frutas y verduras variadas.",
+"Alterna legumbres, cereales y fuentes de proteína.",
+"Mantén horarios de comida regulares."
+],
+composicion:[
+"Prioriza comidas completas y variadas.",
+"Incluye proteína, verduras y carbohidratos.",
+"Evita dietas extremas y restricciones."
+]
+};
+
+html+=`
+<div class="comida">
+<h3>🎯 Recomendaciones para tu objetivo</h3>
+${recomendaciones[p.objetivo].map(x=>`<p>• ${x}</p>`).join("")}
+</div>`;
+
+// Peso y proteína: solo adultos sanos
+
+if(p.edad>=18){
+
+let factor={
+musculo:[1.2,1.6],
+fuerza:[1.2,1.6],
+resistencia:[1.2,1.4],
+salud:[1.0,1.2],
+composicion:[1.2,1.6]
+}[p.objetivo];
+
+let minimo=Math.round(p.peso*factor[0]);
+let maximo=Math.round(p.peso*factor[1]);
+
+html+=`
+<div class="comida">
+<h3>📊 Orientación según tu peso</h3>
+<p>Tu peso registrado: <strong>${p.peso} kg</strong></p>
+<p>Como referencia general para adultos sanos que entrenan, el rango orientativo de proteína puede ser de ${factor[0]} a ${factor[1]} gramos por kg de peso al día.</p>
+<p><strong>Referencia calculada: ${minimo}-${maximo} g diarios.</strong></p>
+<p>Esto no es una prescripción individual ni una meta obligatoria. Debe ajustarse a salud, alimentación total y actividad.</p>
+</div>`;
+}else{
+
+html+=`
+<div class="comida">
+<h3>🌱 Alimentación y crecimiento</h3>
+<p>Por ser menor de 18 años, no establecemos gramos de proteína, calorías ni objetivos de peso automáticos. Prioriza comidas suficientes y variadas para tu crecimiento y entrenamiento.</p>
+</div>`;
+
+}
+
+// Presupuesto
+
+let presupuestos={
+bajo:"Prioriza frijoles, lentejas, avena, huevos, arroz, tortillas y verduras de temporada.",
+medio:"Combina legumbres, huevos, lácteos, pollo, frutas y cereales.",
+alto:"Puedes variar las fuentes de proteína, frutas, verduras y cereales."
+};
+
+html+=`
+<div class="comida">
+<h3>🛒 Tu presupuesto</h3>
+<p>${presupuestos[p.presupuesto]}</p>
+</div>
+
+<div class="comida">
+<h3>💧 Hidratación</h3>
+<p>Bebe agua regularmente y adapta tu consumo al calor y al entrenamiento. No fuerces cantidades excesivas.</p>
+</div>`;
+
+if(sinOpciones || evitar.length){
+html+=`
+<div class="nota">
+Algunos ingredientes pueden coincidir con tus alergias o alimentos excluidos. Revisa todos los ingredientes y las etiquetas. Este filtro automático no garantiza seguridad frente a alergias ni contaminación cruzada.
+</div>`;
+}
+
+return html;
+
+}
+
+// =================================
+// MOSTRAR EL PLAN
+// =================================
+
+function mostrarPlan(p){
+
+document.getElementById("perfil").innerHTML=`
+<p>¡Hola, <strong>${escapar(p.nombre)}</strong>! Aquí está tu propuesta.</p>
+<div class="etiqueta">${p.edad} años</div>
+<div class="etiqueta">${p.estatura} cm</div>
+<div class="etiqueta">${p.peso} kg</div>
+<div class="etiqueta">${p.dias} días de entrenamiento</div>
+`;
+
+document.getElementById("rutina").innerHTML=crearRutina(p);
+document.getElementById("dieta").innerHTML=generarDieta(p);
+
+document.getElementById("resultado").style.display="block";
+
+document.getElementById("resultado").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function otraRutina(){
+if(perfilActual){
+document.getElementById("rutina").innerHTML=crearRutina(perfilActual);
+document.getElementById("rutina").scrollIntoView({behavior:"smooth"});
+}
+}
+
+// =================================
+// SEGUIMIENTO SEMANAL
+// =================================
+
+function obtenerRegistros(){
+try{
+return JSON.parse(localStorage.getItem("fitai_registros")||"[]");
+}catch(e){
+return [];
+}
+}
+
+function guardarRegistros(lista){
+localStorage.setItem("fitai_registros",JSON.stringify(lista));
+}
+
+function fechaLocal(){
+let d=new Date();
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
+}
+
+document.getElementById("fecha").value=fechaLocal();
+
+document.getElementById("registroForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+let registro={
+fecha:document.getElementById("fecha").value,
+completado:document.getElementById("completado").value,
+energia:+document.getElementById("energia").value,
+observaciones:document.getElementById("observaciones").value.trim()
+};
+
+let registros=obtenerRegistros();
+
+registros.push(registro);
+
+guardarRegistros(registros);
+
+document.getElementById("observaciones").value="";
+
+mostrarRegistros();
+
+alert("¡Tu progreso fue guardado!");
+
+});
+
+function mostrarRegistros(){
+
+let registros=obtenerRegistros();
+
+let semana=new Date();
+semana.setHours(0,0,0,0);
+semana.setDate(semana.getDate()-6);
+
+let recientes=registros.filter(r=>{
+let d=new Date(r.fecha+"T12:00:00");
+return d>=semana;
+});
+
+let entrenados=recientes.filter(r=>r.completado==="si").length;
+
+let promedio=recientes.length
+? (recientes.reduce((a,r)=>a+r.energia,0)/recientes.length).toFixed(1)
+: "-";
+
+document.getElementById("total").textContent=recientes.length;
+document.getElementById("entrenados").textContent=entrenados;
+document.getElementById("energiaMedia").textContent=promedio;
+
+let html="";
+
+registros.slice().reverse().slice(0,15).forEach(r=>{
+html+=`
+<div class="registro">
+<strong>${escapar(r.fecha)}</strong><br>
+Entrenamiento: ${r.completado==="si"?"Completado":"No realizado"}<br>
+Energía: ${r.energia}/5<br>
+${escapar(r.observaciones||"Sin observaciones")}
+</div>`;
+});
+
+document.getElementById("historial").innerHTML=
+html||"<p>Aún no tienes registros. ¡Empieza hoy!</p>";
+
+}
+
+function borrarRegistros(){
+if(confirm("¿Seguro que quieres borrar todo tu historial?")){
+localStorage.removeItem("fitai_registros");
+mostrarRegistros();
+}
+}
+
+// =================================
+// INICIO
+// =================================
+
+mostrarRegistros();
+
+</script>
+
+</body>
+</html>

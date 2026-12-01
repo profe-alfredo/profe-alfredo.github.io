@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amigo de viaje - Asistente Gamer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    color: #1e293b;
+    transition: .3s;
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 35px;
+    margin: 0;
+}
+
+header p {
+    font-size: 17px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 15px;
+}
+
+#tema {
+    background: #facc15;
+    color: #172554;
+}
+
+main {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+h2 {
+    color: #2563eb;
+}
+
+#chat {
+    height: 350px;
+    overflow-y: auto;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.mensaje {
+    padding: 12px;
+    border-radius: 12px;
+    margin: 10px 0;
+    max-width: 90%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: #dbeafe;
+    color: #1e3a8a;
+    margin-right: auto;
+}
+
+.usuario {
+    background: #2563eb;
+    color: white;
+    margin-left: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+#enviar {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+}
+
+#enviar:hover {
+    background: #1d4ed8;
+}
+
+#limpiar {
+    background: #e2e8f0;
+    color: #1e293b;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    background: #172554;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* MODO OSCURO */
+
+body.oscuro {
+    background: #0f172a;
+    color: white;
+}
+
+body.oscuro .panel {
+    background: #1e293b;
+}
+
+body.oscuro #chat {
+    background: #334155;
+}
+
+body.oscuro .bot {
+    background: #1e40af;
+    color: white;
+}
+
+body.oscuro input,
+body.oscuro textarea {
+    background: #334155;
+    color: white;
+    border-color: #64748b;
+}
+
+body.oscuro h2 {
+    color: #93c5fd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1> Amigo de viaje</h1>
+    <p>Tu compañero para superar cualquier videojuego</p>
+    <button id="tema">🌙 Cambiar estilo</button>
+</header>
+
+<main>
+<div class="panel">
+
+    <h2>¡Hola, jugador!</h2>
+
+    <p>
+        Soy Amigo de viaje. Cuéntame qué videojuego estás jugando
+        y dónde te quedaste atorado. Intentaré orientarte paso a paso.
+    </p>
+
+    <div id="chat" aria-live="polite">
+        <div class="mensaje bot">
+            ¡Hola! Soy tu Amigo de viaje. 
+            ¿Qué videojuego estás jugando y en qué parte necesitas ayuda?
+        </div>
+    </div>
+
+    <form id="formulario">
+
+        <label for="juego"><strong>Nombre del videojuego:</strong></label>
+        <input id="juego" type="text"
+        placeholder="Ejemplo: Minecraft" required>
+
+        <label for="problema"><strong>¿Qué necesitas resolver?</strong></label>
+        <textarea id="problema"
+        placeholder="Ejemplo: No sé cómo encontrar diamantes..."
+        required></textarea>
+
+        <button id="enviar" type="submit">
+            Enviar pregunta 🚀
+        </button>
+
+    </form>
+
+    <button id="limpiar">Nueva conversación</button>
+
+</div>
+</main>
+
+<footer>
+    <h3> Amigo de viaje</h3>
+    <p>¡Que ningún obstáculo detenga tu aventura!</p>
+</footer>
+
+<script>
+
+// 1. ELEMENTOS DE LA PÁGINA
+
+const formulario = document.getElementById("formulario");
+const chat = document.getElementById("chat");
+const juegoInput = document.getElementById("juego");
+const problemaInput = document.getElementById("problema");
+
+
+// 2. FUNCION PARA MOSTRAR MENSAJES
+
+function mostrarMensaje(texto, tipo) {
+
+    const mensaje = document.createElement("div");
+
+    mensaje.classList.add("mensaje", tipo);
+
+    // textContent evita interpretar la respuesta como código HTML
+    mensaje.textContent = texto;
+
+    chat.appendChild(mensaje);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+// 3. CEREBRO DEL AGENTE
+
+function pensar(juego, problema) {
+
+    const pregunta = problema.toLowerCase();
+
+    let respuesta = "";
+
+    if (
+        pregunta.includes("diamante") ||
+        pregunta.includes("mineral") ||
+        pregunta.includes("mina")
+    ) {
+
+        respuesta =
+        "¡Vamos a explorar! \n\n" +
+        "1. Prepara un pico adecuado para extraer minerales.\n" +
+        "2. Lleva antorchas para iluminar tu camino.\n" +
+        "3. Explora cuevas y revisa los minerales que encuentres.\n" +
+        "4. Guarda tus recursos y ten cuidado con los enemigos.\n\n" +
+        "¿Qué versión del juego estás utilizando?";
+
+    }
+
+    else if (
+        pregunta.includes("jefe") ||
+        pregunta.includes("boss") ||
+        pregunta.includes("enemigo")
+    ) {
+
+        respuesta =
+        "¡No te preocupes! \n\n" +
+        "1. Observa los movimientos del enemigo.\n" +
+        "2. Identifica cuándo puedes atacar.\n" +
+        "3. Guarda tus recursos para los momentos difíciles.\n" +
+        "4. Intenta aprender sus patrones.\n\n" +
+        "¿Cómo se llama el jefe al que estás intentando vencer?";
+
+    }
+
+    else if (
+        pregunta.includes("misión") ||
+        pregunta.includes("mision") ||
+        pregunta.includes("objetivo")
+    ) {
+
+        respuesta =
+        "¡Vamos a completar esa misión! 🗺️\n\n" +
+        "1. Revisa los objetivos de la misión.\n" +
+        "2. Busca pistas en el mapa.\n" +
+        "3. Habla con los personajes relacionados.\n" +
+        "4. Comprueba si tienes que recoger algún objeto.\n\n" +
+        "¿Qué objetivo te pide completar exactamente?";
+
+    }
+
+    else if (
+        pregunta.includes("construir") ||
+        pregunta.includes("crear") ||
+        pregunta.includes("fabricar")
+    ) {
+
+        respuesta =
+        "¡Vamos a construir algo! \n\n" +
+        "1. Revisa qué materiales necesitas.\n" +
+        "2. Busca los recursos que te faltan.\n" +
+        "3. Comprueba si necesitas una herramienta especial.\n" +
+        "4. Intenta crear el objeto desde el menú correspondiente.\n\n" +
+        "¿Qué objeto quieres construir?";
+
+    }
+
+    else if (
+        pregunta.includes("nivel") ||
+        pregunta.includes("pasar") ||
+        pregunta.includes("avanzar")
+    ) {
+
+        respuesta =
+        "¡Vamos a superar ese nivel! \n\n" +
+        "1. Observa el escenario.\n" +
+        "2. Identifica los obstáculos.\n" +
+        "3. Revisa las instrucciones y objetivos.\n" +
+        "4. Prueba diferentes caminos si uno no funciona.\n\n" +
+        "¿Qué ocurre exactamente cuando intentas avanzar?";
+
+    }
+
+    else {
+
+        respuesta =
+        "¡Vamos a resolverlo! \n\n" +
+        "Todavía necesito conocer un poco más sobre tu problema.\n\n" +
+        "1. Describe qué estás intentando hacer.\n" +
+        "2. Explica qué ocurre cuando lo intentas.\n" +
+        "3. Dime si aparece algún mensaje o dificultad.\n\n" +
+        "Con esos datos podré orientarte mejor.";
+
+    }
+
+    return "Sobre " + juego + ":\n\n" + respuesta;
+}
+
+
+// 4. RECIBIR LA PREGUNTA DEL JUGADOR
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const juego = juegoInput.value.trim();
+    const problema = problemaInput.value.trim();
+
+    if (!juego || !problema) {
+        return;
+    }
+
+    mostrarMensaje(
+        "Juego: " + juego + "\nProblema: " + problema,
+        "usuario"
+    );
+
+    // El agente analiza la pregunta
+    const respuesta = pensar(juego, problema);
+
+    mostrarMensaje(respuesta, "bot");
+
+    problemaInput.value = "";
+    problemaInput.focus();
+
+});
+
+
+// 5. CAMBIAR EL ESTILO
+
+document.getElementById("tema").addEventListener("click", function() {
+
+    document.body.classList.toggle("oscuro");
+
+    this.textContent =
+        document.body.classList.contains("oscuro")
+        ? "☀️ Modo claro"
+        : "🌙 Modo oscuro";
+
+});
+
+
+// 6. REINICIAR LA CONVERSACIÓN
+
+document.getElementById("limpiar").addEventListener("click", function() {
+
+    chat.innerHTML = "";
+
+    mostrarMensaje(
+        "¡Nueva aventura!  ¿Qué videojuego estás jugando y dónde necesitas ayuda?",
+        "bot"
+    );
+
+});
+
+</script>
+
+</body>
+</html>

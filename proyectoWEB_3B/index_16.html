@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaludYa | Tu salud, más cerca</title>
+
+<style>
+:root {
+    --primary: #087f8c;
+    --secondary: #12b8a6;
+    --light: #eaf9f7;
+    --dark: #163b46;
+    --white: #ffffff;
+    --gray: #64748b;
+    --background: #f5fafb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--dark);
+    transition: .3s;
+}
+
+header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000012;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+nav {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+}
+
+.theme-button {
+    background: var(--light);
+    color: var(--primary);
+}
+
+.hero {
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #e3f8f5, #f5fafb);
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    font-size: 150px;
+    background: white;
+    border-radius: 35px;
+    padding: 45px;
+    box-shadow: 0 10px 30px #00000012;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.extra-section {
+    padding: 75px 8%;
+}
+
+.soft-bg, .steps, .benefits {
+    background: var(--light);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.card, .doctor-card, .resource-card {
+    background: white;
+    border-radius: 16px;
+    padding: 27px;
+    box-shadow: 0 5px 20px #00000009;
+    transition: .3s;
+}
+
+.card:hover, .doctor-card:hover, .resource-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #00000015;
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3, .doctor-card h3, .resource-card h3 {
+    margin-bottom: 12px;
+}
+
+.card p, .doctor-card p, .resource-card p {
+    color: var(--gray);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card button, .doctor-card button, .resource-card button {
+    margin-top: 17px;
+}
+
+.step {
+    text-align: center;
+}
+
+.step strong {
+    display: inline-flex;
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.appointment {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    padding: 13px;
+    border: 1px solid #d5e1e5;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    color: #163b46;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--secondary);
+}
+
+.appointment button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.notice {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--light);
+    border-radius: 10px;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+#confirmation {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #e3f8ed;
+    color: #17653c;
+    line-height: 1.8;
+}
+
+#confirmation button {
+    background: #087f8c;
+    color: white;
+}
+
+.search-box {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-buttons button {
+    background: #e4f7f3;
+    color: #087f8c;
+}
+
+.filter-buttons button.active {
+    background: #087f8c;
+    color: white;
+}
+
+.doctor-avatar {
+    font-size: 55px;
+    background: #eaf9f7;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    background: #e4f7f3;
+    color: #087f8c;
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin: 12px 0;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.guide-box, .tracking-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.guide-box select {
+    margin: 15px 0;
+}
+
+.guide-result {
+    display: none;
+    background: var(--light);
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.guide-result button {
+    margin-top: 15px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.stat {
+    background: white;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--primary);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    color: var(--gray);
+}
+
+.faq-item {
+    background: white;
+    margin: 12px auto;
+    max-width: 750px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    background: white;
+    color: var(--dark);
+    padding: 20px;
+    font-size: 15px;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 20px 20px;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.resource-detail {
+    display: none;
+    margin-top: 12px;
+    line-height: 1.7;
+    color: var(--gray);
+}
+
+.tracking-result {
+    margin-top: 20px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    background: var(--dark);
+    color: white;
+    padding: 35px;
+    line-height: 1.8;
+}
+
+.chat-button {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--secondary);
+    color: white;
+    border-radius: 50px;
+    padding: 16px 22px;
+    box-shadow: 0 5px 20px #00000025;
+    z-index: 200;
+}
+
+.chat-window {
+    display: none;
+    position: fixed;
+    bottom: 85px;
+    right: 22px;
+    width: 310px;
+    max-width: calc(100vw - 44px);
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 30px #00000025;
+    padding: 20px;
+    z-index: 200;
+    color: var(--dark);
+}
+
+.chat-window h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.chat-window p {
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.chat-window button {
+    width: 100%;
+    margin-top: 8px;
+    background: var(--light);
+    color: var(--dark);
+}
+
+.toast {
+    display: none;
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    padding: 16px 22px;
+    border-radius: 10px;
+    z-index: 500;
+    box-shadow: 0 5px 20px #00000025;
+    max-width: 320px;
+}
+
+.dark-mode {
+    background: #122b35;
+    color: #f1f5f9;
+}
+
+.dark-mode header,
+.dark-mode .card,
+.dark-mode .appointment,
+.dark-mode .faq-item,
+.dark-mode .faq-question,
+.dark-mode .faq-answer,
+.dark-mode .doctor-card,
+.dark-mode .resource-card,
+.dark-mode .guide-box,
+.dark-mode .tracking-box,
+.dark-mode .stat {
+    background: #203d49;
+    color: white;
+}
+
+.dark-mode p,
+.dark-mode label {
+    color: #d1e1e7;
+}
+
+.dark-mode nav a {
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background: #294b58;
+    color: white;
+    border-color: #53717b;
+}
+
+.dark-mode .soft-bg,
+.dark-mode .benefits,
+.dark-mode .steps {
+    background: #193640;
+}
+
+.dark-mode .hero {
+    background: linear-gradient(120deg, #193640, #122b35);
+}
+
+.dark-mode .hero-image,
+.dark-mode .chat-window {
+    background: #203d49;
+    color: white;
+}
+
+.dark-mode .chat-window p {
+    color: white;
+}
+
+.dark-mode .resource-detail {
+    color: #d1e1e7;
+}
+
+@media(max-width:750px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-image {
+        font-size: 90px;
+        padding: 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    section, .extra-section {
+        padding: 55px 6%;
+    }
+
+    .guide-box, .tracking-box, .appointment {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+
+    <div class="logo">Salud<span>Ya</span> 💚</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#medicos">Médicos</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#orientador">Orientador</a>
+        <a href="#citas">Agendar cita</a>
+        <a href="#seguimiento">Mis solicitudes</a>
+        <a href="#faq">Ayuda</a>
+        <a href="#consejos">Consejos</a>
+    </nav>
+
+    <button class="theme-button" onclick="cambiarTema()">
+        🌙 Modo oscuro
+    </button>
+
+</header>
+
+<!-- INICIO -->
+<div class="hero" id="inicio">
+
+    <div class="hero-text">
+
+        <h1>Tu salud no puede esperar.
+            <span>Agenda fácil con SaludYa.</span>
+        </h1>
+
+        <p>
+            Te ayudamos a encontrar horarios para tus consultas médicas
+            de una manera rápida, sencilla y accesible.
+            Menos trámites y más tiempo para cuidar de ti.
+        </p>
+
+        <button class="btn" onclick="irACitas()">
+            📅 Agendar mi cita
+        </button>
+
+        <button onclick="document.getElementById('servicios').scrollIntoView()">
+            Conocer servicios
+        </button>
+
+    </div>
+
+    <div class="hero-image">🩺</div>
+
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+
+    <div class="section-title">
+        <h2>Nuestras especialidades</h2>
+        <p>Encuentra el tipo de atención que necesitas.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h3>Medicina general</h3>
+            <p>Atención médica inicial, revisiones y orientación general.</p>
+            <button class="btn" onclick="seleccionarEspecialidad('Medicina general')">
+                Elegir
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧒</div>
+            <h3>Pediatría</h3>
+            <p>Atención enfocada en la salud y bienestar de los niños.</p>
+            <button class="btn" onclick="seleccionarEspecialidad('Pediatría')">
+                Elegir
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🦷</div>
+            <h3>Odontología</h3>
+            <p>Orientación y atención para el cuidado de tu salud bucal.</p>
+            <button class="btn" onclick="seleccionarEspecialidad('Odontología')">
+                Elegir
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🫀</div>
+            <h3>Cardiología</h3>
+            <p>Consultas especializadas para el cuidado del corazón.</p>
+            <button class="btn" onclick="seleccionarEspecialidad('Cardiología')">
+                Elegir
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- DIRECTORIO MÉDICO -->
+<section id="medicos" class="extra-section soft-bg">
+
+    <div class="section-title">
+        <h2>👨‍⚕️ Conoce nuestro directorio médico</h2>
+        <p>Explora perfiles de ejemplo por especialidad.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="doctorSearch"
+        placeholder="Buscar médico o especialidad..."
+        oninput="filtrarMedicos()">
+    </div>
+
+    <div class="filter-buttons">
+        <button class="active" onclick="filtrarCategoria('todos',this)">Todos</button>
+        <button onclick="filtrarCategoria('Medicina general',this)">General</button>
+        <button onclick="filtrarCategoria('Pediatría',this)">Pediatría</button>
+        <button onclick="filtrarCategoria('Odontología',this)">Odontología</button>
+        <button onclick="filtrarCategoria('Cardiología',this)">Cardiología</button>
+    </div>
+
+    <div class="cards" id="doctorList">
+
+        <div class="doctor-card" data-name="Ana López"
+        data-specialty="Medicina general">
+
+            <div class="doctor-avatar">👩‍⚕️</div>
+            <h3>Dra. Ana López</h3>
+            <span class="tag">Medicina general</span>
+            <p>Perfil de demostración para atención médica general.</p>
+
+            <button class="btn"
+            onclick="seleccionarEspecialidad('Medicina general')">
+                Solicitar consulta
+            </button>
+
+        </div>
+
+        <div class="doctor-card" data-name="Carlos Ramírez"
+        data-specialty="Pediatría">
+
+            <div class="doctor-avatar">👨‍⚕️</div>
+            <h3>Dr. Carlos Ramírez</h3>
+            <span class="tag">Pediatría</span>
+            <p>Perfil de demostración para atención infantil.</p>
+
+            <button class="btn"
+            onclick="seleccionarEspecialidad('Pediatría')">
+                Solicitar consulta
+            </button>
+
+        </div>
+
+        <div class="doctor-card" data-name="Laura Torres"
+        data-specialty="Odontología">
+
+            <div class="doctor-avatar">👩‍⚕️</div>
+            <h3>Dra. Laura Torres</h3>
+            <span class="tag">Odontología</span>
+            <p>Perfil de demostración para cuidado dental.</p>
+
+            <button class="btn"
+            onclick="seleccionarEspecialidad('Odontología')">
+                Solicitar consulta
+            </button>
+
+        </div>
+
+        <div class="doctor-card" data-name="Miguel Hernández"
+        data-specialty="Cardiología">
+
+            <div class="doctor-avatar">👨‍⚕️</div>
+            <h3>Dr. Miguel Hernández</h3>
+            <span class="tag">Cardiología</span>
+            <p>Perfil de demostración para atención cardiovascular.</p>
+
+            <button class="btn"
+            onclick="seleccionarEspecialidad('Cardiología')">
+                Solicitar consulta
+            </button>
+
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:20px;color:#64748b">
+        Los nombres y perfiles son ficticios y se utilizan
+        únicamente para fines educativos.
+    </p>
+
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="steps" id="como">
+
+    <div class="section-title">
+        <h2>¿Cómo funciona SaludYa?</h2>
+        <p>Conseguir una cita nunca había sido tan sencillo.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="step">
+            <strong>1</strong>
+            <h3>Solicita tu cita</h3>
+            <p>Ingresa tus datos y elige la especialidad que necesitas.</p>
+        </div>
+
+        <div class="step">
+            <strong>2</strong>
+            <h3>Busca disponibilidad</h3>
+            <p>SaludYa revisa los horarios disponibles en el sistema.</p>
+        </div>
+
+        <div class="step">
+            <strong>3</strong>
+            <h3>Selecciona horario</h3>
+            <p>Escoge la fecha y hora que mejor se adapte a ti.</p>
+        </div>
+
+        <div class="step">
+            <strong>4</strong>
+            <h3>Confirma tu cita</h3>
+            <p>Recibe una confirmación con los datos de tu solicitud.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ORIENTADOR -->
+<section class="extra-section" id="orientador">
+
+    <div class="section-title">
+        <h2>🩺 ¿Qué tipo de atención necesitas?</h2>
+        <p>Te ayudamos a identificar una especialidad para solicitar tu cita.</p>
+    </div>
+
+    <div class="guide-box">
+
+        <h3>Selecciona una opción:</h3>
+
+        <select id="necesidad">
+            <option value="">¿Qué atención buscas?</option>
+            <option value="general">Consulta general o revisión</option>
+            <option value="infantil">Atención para niños</option>
+            <option value="dental">Cuidado de dientes</option>
+            <option value="corazon">Consulta relacionada con el corazón</option>
+            <option value="duda">No estoy seguro</option>
+        </select>
+
+        <button class="btn" onclick="orientarPaciente()">
+            Encontrar especialidad
+        </button>
+
+        <div class="guide-result" id="guideResult"
+        aria-live="polite"></div>
+
+        <p style="margin-top:20px;color:#64748b;font-size:13px">
+            Esta herramienta es orientativa y no realiza diagnósticos.
+            No sustituye la valoración de un profesional de salud.
+            Si tienes una emergencia, llama al 911.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- AGENDAR CITA -->
+<section id="citas">
+
+    <div class="section-title">
+        <h2>Agenda tu cita médica</h2>
+        <p>Completa los siguientes datos para realizar una solicitud de demostración.</p>
+    </div>
+
+    <div class="appointment">
+
+        <form id="appointmentForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre"
+                    placeholder="Tu nombre" required>
+                </div>
+
+                <div class="field">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo"
+                    placeholder="ejemplo@gmail.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono"
+                    placeholder="Tu número" required>
+                </div>
+
+                <div class="field">
+                    <label for="especialidad">Especialidad</label>
+                    <select id="especialidad" required>
+                        <option value="">Selecciona una opción</option>
+                        <option>Medicina general</option>
+                        <option>Pediatría</option>
+                        <option>Odontología</option>
+                        <option>Cardiología</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="fecha">Fecha disponible</label>
+                    <select id="fecha" required>
+                        <option value="">Selecciona una fecha</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="hora">Horario</label>
+                    <select id="hora" required>
+                        <option value="">Selecciona un horario</option>
+                        <option>09:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="motivo">Motivo de consulta</label>
+                    <textarea id="motivo" rows="3"
+                    placeholder="Describe brevemente el motivo de tu consulta"></textarea>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                💚 Revisa tus datos antes de enviar tu solicitud.
+                Esta página es una demostración educativa y no confirma
+                citas con hospitales o médicos reales.
+            </div>
+
+            <button type="submit" class="btn">
+                Confirmar solicitud de cita
+            </button>
+
+        </form>
+
+        <div id="confirmation" aria-live="polite"></div>
+
+    </div>
+
+</section>
+
+<!-- SEGUIMIENTO -->
+<section class="extra-section soft-bg" id="seguimiento">
+
+    <div class="section-title">
+        <h2>📋 Seguimiento de solicitudes</h2>
+        <p>Consulta el estado de tu solicitud de demostración.</p>
+    </div>
+
+    <div class="tracking-box">
+
+        <h3>Consulta tu folio</h3>
+
+        <p style="margin:12px 0;color:#64748b">
+            Escribe el número de folio que recibiste al realizar tu solicitud.
+        </p>
+
+        <input type="text" id="folioBuscar"
+        placeholder="Ejemplo: SY-123456"
+        style="margin-bottom:15px">
+
+        <button class="btn" onclick="buscarSolicitud()">
+            Consultar solicitud
+        </button>
+
+        <div class="tracking-result" id="trackingResult"
+        aria-live="polite"></div>
+
+    </div>
+
+</section>
+
+<!-- BENEFICIOS -->
+<section class="benefits">
+
+    <div class="section-title">
+        <h2>¿Por qué elegir SaludYa?</h2>
+        <p>Queremos hacer que la atención médica sea más accesible.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">⏰</div>
+            <h3>Ahorra tiempo</h3>
+            <p>Reduce los pasos necesarios para solicitar una cita.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Fácil de utilizar</h3>
+            <p>Realiza tu solicitud desde una computadora o celular.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤖</div>
+            <h3>Asistencia inteligente</h3>
+            <p>Un agente virtual ayuda a organizar el proceso de solicitud.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💚</div>
+            <h3>Atención accesible</h3>
+            <p>Buscamos facilitar el acceso a los servicios médicos.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="extra-section">
+
+    <div class="section-title">
+        <h2>📊 Nuestra misión</h2>
+        <p>Queremos transformar la manera de solicitar atención médica.</p>
+    </div>
+
+    <div class="stat-grid">
+
+        <div class="stat">
+            <strong>24/7</strong>
+            <p>Objetivo de disponibilidad de la plataforma.</p>
+        </div>
+
+        <div class="stat">
+            <strong>2 días</strong>
+            <p>Horizonte de búsqueda de horarios propuesto.</p>
+        </div>
+
+        <div class="stat">
+            <strong>4 pasos</strong>
+            <p>Proceso sencillo para solicitar una cita.</p>
+        </div>
+
+        <div class="stat">
+            <strong>1 objetivo</strong>
+            <p>Hacer más accesible la atención médica.</p>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;color:#64748b;margin-top:20px">
+        Estas cifras representan objetivos del proyecto,
+        no resultados estadísticos de un servicio médico real.
+    </p>
+
+</section>
+
+<!-- CONSEJOS -->
+<section class="extra-section soft-bg" id="consejos">
+
+    <div class="section-title">
+        <h2>💡 Consejos para cuidar tu salud</h2>
+        <p>Pequeños hábitos que pueden ayudarte a mantenerte saludable.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="resource-card">
+            <div class="icon">💧</div>
+            <h3>Mantente hidratado</h3>
+            <p>Procura tomar agua durante el día.</p>
+            <button class="btn" onclick="mostrarConsejo(1)">Leer más</button>
+            <div class="resource-detail" id="consejo1">
+                Las necesidades de hidratación varían según la actividad,
+                el clima y las condiciones de cada persona.
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="icon">🥗</div>
+            <h3>Alimentación equilibrada</h3>
+            <p>Incluye frutas, verduras y alimentos variados.</p>
+            <button class="btn" onclick="mostrarConsejo(2)">Leer más</button>
+            <div class="resource-detail" id="consejo2">
+                Una alimentación variada ayuda a obtener los nutrientes
+                que el cuerpo necesita.
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="icon">🏃</div>
+            <h3>Actividad física</h3>
+            <p>Incorpora movimiento a tu rutina.</p>
+            <button class="btn" onclick="mostrarConsejo(3)">Leer más</button>
+            <div class="resource-detail" id="consejo3">
+                Caminar, bailar o andar en bicicleta son actividades
+                que puedes adaptar a tus posibilidades.
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="icon">😴</div>
+            <h3>Descansa bien</h3>
+            <p>Procura mantener horarios regulares de sueño.</p>
+            <button class="btn" onclick="mostrarConsejo(4)">Leer más</button>
+            <div class="resource-detail" id="consejo4">
+                Dormir adecuadamente contribuye al bienestar físico
+                y mental.
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section id="faq">
+
+    <div class="section-title">
+        <h2>Preguntas frecuentes</h2>
+        <p>Resolvemos algunas de tus dudas.</p>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+            ¿Qué es SaludYa? ＋
+        </button>
+        <div class="faq-answer">
+            SaludYa es un proyecto tecnológico que busca facilitar
+            la solicitud de citas médicas mediante un agente inteligente.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+            ¿Puedo elegir el horario? ＋
+        </button>
+        <div class="faq-answer">
+            Sí, en nuestra demostración puedes elegir entre las fechas
+            y horarios de ejemplo disponibles.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+            ¿Cómo sé si mi solicitud fue registrada? ＋
+        </button>
+        <div class="faq-answer">
+            La demostración muestra una confirmación en pantalla
+            con los datos que ingresaste.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+            ¿SaludYa sustituye a un médico? ＋
+        </button>
+        <div class="faq-answer">
+            No. SaludYa facilita el proceso administrativo de solicitud
+            de citas, pero no realiza diagnósticos ni sustituye
+            la atención de profesionales de la salud.
+        </div>
+    </div>
+
+</section>
+
+<!-- PRIVACIDAD -->
+<section class="extra-section soft-bg" id="privacidad">
+
+    <div class="section-title">
+        <h2>🔒 Tu privacidad es importante</h2>
+        <p>La confianza también forma parte de una buena atención.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Protección de datos</h3>
+            <p>Una plataforma real debe proteger la información personal
+            de cada paciente.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔐</div>
+            <h3>Acceso seguro</h3>
+            <p>El acceso a la información debe estar limitado a personas autorizadas.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Transparencia</h3>
+            <p>Los pacientes deben saber cómo se utiliza su información.</p>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:25px;color:#64748b">
+        Esta demostración no cuenta con un sistema de seguridad
+        para almacenar datos médicos reales.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>SaludYa 💚</h2>
+
+    <p>Menos tiempo esperando, más tiempo cuidando tu salud.</p>
+
+    <p>Proyecto educativo de tecnología e innovación vinculado con la medicina.</p>
+
+    <p>
+        <a href="#inicio" style="color:#12b8a6">Volver al inicio ↑</a>
+    </p>
+
+    <p>© 2026 SaludYa | Todos los derechos reservados.</p>
+
+</footer>
+
+<!-- ASISTENTE VIRTUAL -->
+<button class="chat-button" onclick="toggleChat()">
+    💬 Ayuda SaludYa
+</button>
+
+<div class="chat-window" id="chat">
+
+    <h3>Hola, soy SaludYa 👋</h3>
+
+    <p>¿En qué puedo ayudarte?</p>
+
+    <button onclick="respuestaChat('cita')">
+        📅 Quiero agendar una cita
+    </button>
+
+    <button onclick="respuestaChat('servicios')">
+        🩺 Ver especialidades
+    </button>
+
+    <button onclick="respuestaChat('ayuda')">
+        ❓ ¿Qué es SaludYa?
+    </button>
+
+    <p id="chatResponse" style="margin-top:15px"></p>
+
+</div>
+
+<!-- NOTIFICACIONES -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+// ===== NAVEGACION =====
+
+function irACitas() {
+    document.getElementById("citas").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function seleccionarEspecialidad(nombre) {
+    document.getElementById("especialidad").value = nombre;
+    irACitas();
+}
+
+// ===== FECHAS =====
+
+const fechaSelect = document.getElementById("fecha");
+
+function fechaLocal(fecha) {
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    const dia = String(fecha.getDate()).padStart(2, "0");
+
+    return `${anio}-${mes}-${dia}`;
+}
+
+for (let i = 1; i <= 2; i++) {
+
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() + i);
+
+    const opcion = document.createElement("option");
+
+    opcion.value = fechaLocal(fecha);
+
+    opcion.textContent = fecha.toLocaleDateString("es-MX", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+    });
+
+    fechaSelect.appendChild(opcion);
+}
+
+// ===== ALMACENAMIENTO DE DEMOSTRACION =====
+
+function obtenerSolicitudes() {
+
+    try {
+        return JSON.parse(
+            localStorage.getItem("saludya_demo") || "[]"
+        );
+    } catch {
+        return [];
+    }
+
+}
+
+function guardarSolicitud(solicitud) {
+
+    const solicitudes = obtenerSolicitudes();
+
+    solicitudes.push(solicitud);
+
+    localStorage.setItem(
+        "saludya_demo",
+        JSON.stringify(solicitudes)
+    );
+
+}
+
+// ===== ESCAPAR HTML =====
+
+function escaparHTML(valor) {
+
+    return String(valor).replace(/[&<>"']/g, function(caracter) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[caracter];
+
+    });
+
+}
+
+// ===== CONFIRMAR SOLICITUD =====
+
+document.getElementById("appointmentForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const especialidad = document.getElementById("especialidad").value;
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora").value;
+
+    const numero = "SY-" +
+        Math.floor(100000 + Math.random() * 900000);
+
+    const solicitud = {
+        folio: numero,
+        nombre: nombre,
+        correo: correo,
+        telefono: telefono,
+        especialidad: especialidad,
+        fecha: fecha,
+        hora: hora,
+        estado: "Registrada"
+    };
+
+    guardarSolicitud(solicitud);
+
+    const fechaBonita = new Date(fecha + "T12:00:00")
+    .toLocaleDateString("es-MX", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    const confirmacion = document.getElementById("confirmation");
+
+    confirmacion.style.display = "block";
+
+    confirmacion.innerHTML = `
+        <h3>✅ ¡Solicitud registrada!</h3>
+        <p>Gracias, <strong>${escaparHTML(nombre)}</strong>.</p>
+        <p><strong>Especialidad:</strong> ${escaparHTML(especialidad)}</p>
+        <p><strong>Fecha:</strong> ${fechaBonita}</p>
+        <p><strong>Horario:</strong> ${escaparHTML(hora)}</p>
+        <p><strong>Folio:</strong> ${numero}</p>
+        <p><strong>Correo:</strong> ${escaparHTML(correo)}</p>
+
+        <p>Tu solicitud quedó guardada en esta demostración.</p>
+
+        <p><strong>Importante:</strong> No se ha reservado una cita médica real.</p>
+
+        <button class="btn" onclick="nuevaCita()">
+            Agendar otra cita
+        </button>
+    `;
+
+    mostrarNotificacion("¡Tu solicitud fue registrada!");
+
+    confirmacion.scrollIntoView({behavior:"smooth"});
+
+});
+
+// ===== NUEVA CITA =====
+
+function nuevaCita() {
+
+    document.getElementById("appointmentForm").reset();
+
+    document.getElementById("confirmation").style.display = "none";
+
+    irACitas();
+
+}
+
+// ===== DIRECTORIO MEDICO =====
+
+let categoriaActual = "todos";
+
+function filtrarCategoria(categoria, boton) {
+
+    categoriaActual = categoria;
+
+    document.querySelectorAll(".filter-buttons button")
+    .forEach(b => b.classList.remove("active"));
+
+    boton.classList.add("active");
+
+    filtrarMedicos();
+
+}
+
+function filtrarMedicos() {
+
+    const busqueda = document.getElementById("doctorSearch")
+    .value.toLowerCase();
+
+    document.querySelectorAll(".doctor-card").forEach(card => {
+
+        const nombre = card.dataset.name.toLowerCase();
+
+        const especialidad = card.dataset.specialty;
+
+        const coincideTexto =
+            nombre.includes(busqueda) ||
+            especialidad.toLowerCase().includes(busqueda);
+
+        const coincideCategoria =
+            categoriaActual === "todos" ||
+            especialidad === categoriaActual;
+
+        card.style.display =
+            coincideTexto && coincideCategoria ? "block" : "none";
+
+    });
+
+}
+
+// ===== ORIENTADOR =====
+
+function orientarPaciente() {
+
+    const opcion = document.getElementById("necesidad").value;
+
+    const resultado = document.getElementById("guideResult");
+
+    const opciones = {
+
+        general: [
+            "Medicina general",
+            "Puedes solicitar una consulta general o revisión."
+        ],
+
+        infantil: [
+            "Pediatría",
+            "Puedes buscar atención médica especializada para niños."
+        ],
+
+        dental: [
+            "Odontología",
+            "Puedes consultar con un profesional de salud dental."
+        ],
+
+        corazon: [
+            "Cardiología",
+            "Puedes solicitar una valoración cardiovascular."
+        ],
+
+        duda: [
+            "Medicina general",
+            "Una consulta general puede ser un primer paso para recibir orientación."
+        ]
+
+    };
+
+    if (!opcion) {
+
+        mostrarNotificacion("Primero selecciona una opción.");
+
+        return;
+
+    }
+
+    const seleccion = opciones[opcion];
+
+    resultado.style.display = "block";
+
+    resultado.innerHTML = `
+        <h3>💚 Especialidad sugerida: ${seleccion[0]}</h3>
+        <p>${seleccion[1]}</p>
+
+        <button class="btn"
+        onclick="seleccionarEspecialidad('${seleccion[0]}')">
+            Solicitar cita
+        </button>
+    `;
+
+}
+
+// ===== SEGUIMIENTO DE SOLICITUDES =====
+
+function buscarSolicitud() {
+
+    const folio = document.getElementById("folioBuscar")
+    .value.trim().toUpperCase();
+
+    const resultado = document.getElementById("trackingResult");
+
+    if (!folio) {
+
+        resultado.textContent = "Escribe un folio para consultar.";
+
+        return;
+
+    }
+
+    const solicitud = obtenerSolicitudes()
+    .find(item => item.folio === folio);
+
+    if (!solicitud) {
+
+        resultado.textContent = "No encontramos ese folio.";
+
+        return;
+
+    }
+
+    resultado.innerHTML = `
+        <h3>✅ Solicitud encontrada</h3>
+
+        <p><strong>Folio:</strong> ${escaparHTML(solicitud.folio)}</p>
+
+        <p><strong>Nombre:</strong> ${escaparHTML(solicitud.nombre)}</p>
+
+        <p><strong>Especialidad:</strong> ${escaparHTML(solicitud.especialidad)}</p>
+
+        <p><strong>Fecha:</strong> ${escaparHTML(solicitud.fecha)}</p>
+
+        <p><strong>Horario:</strong> ${escaparHTML(solicitud.hora)}</p>
+
+        <p><strong>Estado:</strong> ${escaparHTML(solicitud.estado)}</p>
+
+        <p>Solicitud registrada en demostración.</p>
+
+        <button class="btn"
+        onclick="cancelarSolicitud('${solicitud.folio}')">
+            Cancelar solicitud de demostración
+        </button>
+    `;
+
+}
+
+// ===== CANCELAR SOLICITUD =====
+
+function cancelarSolicitud(folio) {
+
+    if (!confirm("¿Deseas cancelar esta solicitud de demostración?")) {
+        return;
+    }
+
+    const solicitudes = obtenerSolicitudes()
+    .filter(item => item.folio !== folio);
+
+    localStorage.setItem(
+        "saludya_demo",
+        JSON.stringify(solicitudes)
+    );
+
+    document.getElementById("trackingResult").textContent =
+        "La solicitud de demostración fue cancelada.";
+
+    mostrarNotificacion("Solicitud cancelada.");
+
+}
+
+// ===== CONSEJOS =====
+
+function mostrarConsejo(numero) {
+
+    const elemento = document.getElementById("consejo" + numero);
+
+    elemento.style.display =
+        elemento.style.display === "block" ? "none" : "block";
+
+}
+
+// ===== PREGUNTAS FRECUENTES =====
+
+function toggleFAQ(boton) {
+
+    const respuesta = boton.nextElementSibling;
+
+    const abierta = respuesta.style.display === "block";
+
+    document.querySelectorAll(".faq-answer").forEach(item => {
+        item.style.display = "none";
+    });
+
+    document.querySelectorAll(".faq-question").forEach(item => {
+        item.textContent = item.textContent.replace("−", "＋");
+    });
+
+    if (!abierta) {
+
+        respuesta.style.display = "block";
+
+        boton.textContent =
+            boton.textContent.replace("＋", "−");
+
+    }
+
+}
+
+// ===== MODO OSCURO =====
+
+function cambiarTema() {
+
+    document.body.classList.toggle("dark-mode");
+
+    const oscuro = document.body.classList.contains("dark-mode");
+
+    document.querySelector(".theme-button").textContent =
+        oscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
+
+}
+
+// ===== ASISTENTE VIRTUAL =====
+
+function toggleChat() {
+
+    const chat = document.getElementById("chat");
+
+    chat.style.display =
+        chat.style.display === "block" ? "none" : "block";
+
+}
+
+function respuestaChat(tipo) {
+
+    const respuesta = document.getElementById("chatResponse");
+
+    if (tipo === "cita") {
+
+        respuesta.textContent =
+            "¡Claro! Puedes solicitar una cita desde nuestro formulario.";
+
+        respuesta.innerHTML +=
+            '<br><button onclick="irACitas()">Ir a agendar</button>';
+
+    }
+
+    if (tipo === "servicios") {
+
+        respuesta.textContent =
+            "Contamos con Medicina general, Pediatría, Odontología y Cardiología.";
+
+    }
+
+    if (tipo === "ayuda") {
+
+        respuesta.textContent =
+            "SaludYa es un proyecto que busca facilitar la solicitud de citas médicas mediante tecnología y un agente inteligente.";
+
+    }
+
+}
+
+// ===== NOTIFICACIONES =====
+
+function mostrarNotificacion(mensaje) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = mensaje;
+
+    toast.style.display = "block";
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+
+        toast.style.display = "none";
+
+    }, 3000);
+
+}
+
+</script>
+
+</body>
+</html>

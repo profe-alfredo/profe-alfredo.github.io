@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amigo de Viaje - Chat Gamer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background: #101426;
+    color: white;
+}
+
+header {
+    background: linear-gradient(90deg, #25116b, #0077ff);
+    text-align: center;
+    padding: 22px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+header p {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 750px;
+    margin: 30px auto;
+    background: #1c2340;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 20px #0077ff55;
+}
+
+.estado {
+    background: #252e50;
+    padding: 15px;
+    text-align: center;
+    color: #58ffad;
+    font-size: 17px;
+}
+
+.chat {
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mensaje {
+    padding: 12px 16px;
+    border-radius: 12px;
+    max-width: 85%;
+    font-size: 18px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: #303c66;
+    align-self: flex-start;
+}
+
+.usuario {
+    background: #0069c9;
+    align-self: flex-end;
+}
+
+.sugerencias {
+    padding: 15px;
+    text-align: center;
+    background: #252e50;
+}
+
+.sugerencias p {
+    font-size: 17px;
+}
+
+.sugerencias button {
+    margin: 5px;
+    padding: 9px 13px;
+    border: 1px solid #58c7ff;
+    background: transparent;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.sugerencias button:hover {
+    background: #0077ff;
+}
+
+.entrada {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    background: #171d35;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #52618c;
+    background: #252e50;
+    color: white;
+    font-size: 17px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #b5bfdc;
+}
+
+.enviar {
+    background: #0077ff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.enviar:hover {
+    background: #5144dc;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #58c7ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 AMIGO DE VIAJE</h1>
+    <p>Tu compañero en cada aventura gamer</p>
+</header>
+
+<div class="contenedor">
+
+    <div class="estado">
+        ● Asistente gamer disponible
+    </div>
+
+    <div class="chat" id="chat">
+
+        <div class="mensaje bot">
+            👋 ¡Hola! Soy tu Amigo de Viaje.
+            Estoy aquí para ayudarte a avanzar
+            en tus videojuegos favoritos.
+
+            ¿En qué juego necesitas ayuda?
+            ¡Pregúntame lo que quieras! 🎮
+        </div>
+
+    </div>
+
+    <div class="sugerencias">
+        <p>Prueba preguntarme:</p>
+
+        <button onclick="pregunta('¿Cómo puedo empezar en Minecraft?')">
+            Minecraft
+        </button>
+
+        <button onclick="pregunta('¿Cómo puedo mejorar en Fortnite?')">
+            Fortnite
+        </button>
+
+        <button onclick="pregunta('¿Qué consejos tienes para Roblox?')">
+            Roblox
+        </button>
+    </div>
+
+    <div class="entrada">
+        <input
+            type="text"
+            id="mensaje"
+            placeholder="Escribe tu duda aquí..."
+            onkeydown="if(event.key === 'Enter') enviar()"
+        >
+
+        <button class="enviar" onclick="enviar()">
+            Enviar
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    <h3>AMIGO DE VIAJE © 2026</h3>
+    <p>¡Nunca estarás solo en tu aventura!</p>
+</footer>
+
+<script>
+
+function pregunta(texto) {
+    document.getElementById("mensaje").value = texto;
+    enviar();
+}
+
+function enviar() {
+
+    let input = document.getElementById("mensaje");
+    let texto = input.value.trim();
+
+    if (texto === "") return;
+
+    agregarMensaje(texto, "usuario");
+
+    input.value = "";
+
+    setTimeout(function() {
+        let respuesta = responder(texto);
+        agregarMensaje(respuesta, "bot");
+    }, 500);
+}
+
+function agregarMensaje(texto, tipo) {
+
+    let chat = document.getElementById("chat");
+
+    let mensaje = document.createElement("div");
+
+    mensaje.className = "mensaje " + tipo;
+
+    mensaje.textContent = texto;
+
+    chat.appendChild(mensaje);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function responder(texto) {
+
+    let pregunta = texto.toLowerCase();
+
+    if (pregunta.includes("minecraft")) {
+        return "⛏️ ¡Vamos con Minecraft! Si estás empezando, consigue madera, fabrica herramientas, construye un refugio antes de que anochezca y consigue comida. ¿En qué parte necesitas ayuda?";
+    }
+
+    if (pregunta.includes("fortnite")) {
+        return "🎯 ¡Vamos con Fortnite! Practica tu puntería, aprende a construir si juegas en ese modo y busca siempre una buena posición en el mapa. ¿Quieres mejorar en combate o supervivencia?";
+    }
+
+    if (pregunta.includes("roblox")) {
+        return "🎮 ¡Roblox tiene muchísimas experiencias! Primero identifica qué juego estás jugando y sus objetivos. Puedo ayudarte con consejos y estrategias. ¿Qué experiencia estás jugando?";
+    }
+
+    if (pregunta.includes("hola") || pregunta.includes("buenas")) {
+        return "¡Holaaa! 👋 ¿Qué videojuego estás jugando? Estoy listo para ayudarte.";
+    }
+
+    if (pregunta.includes("ayuda")) {
+        return "¡Por supuesto! 🎮 Cuéntame qué videojuego juegas, qué estás intentando hacer y qué problema tienes. Te daré consejos paso a paso.";
+    }
+
+    if (pregunta.includes("gracias")) {
+        return "¡De nada, jugador! 🏆 Recuerda que cada experto también comenzó siendo principiante. ¡Mucho éxito!";
+    }
+
+    if (pregunta.includes("no puedo") || pregunta.includes("difícil")) {
+        return "¡No te rindas! 💪 Cuéntame qué parte se te está complicando y qué has intentado hasta ahora. Buscaremos una estrategia para superarla.";
+    }
+
+    return "🎮 ¡Interesante pregunta! Para darte una mejor orientación, dime qué videojuego estás jugando, cuál es tu objetivo y qué dificultad estás encontrando. ¡Vamos a resolverlo juntos!";
+}
+
+</script>
+
+</body>
+</html>

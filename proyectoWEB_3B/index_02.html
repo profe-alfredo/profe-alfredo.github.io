@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiapas Saludable</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f8f4;
+            color: #263b32;
+        }
+
+        header {
+            background: #087f5b;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: #075c43;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+            font-weight: bold;
+        }
+
+        .portada {
+            background: linear-gradient(
+                rgba(0, 80, 50, 0.7),
+                rgba(0, 80, 50, 0.7)
+            ), url('https://images.unsplash.com/photo-1504813184591-01572f98c85f');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .portada h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .portada p {
+            font-size: 19px;
+        }
+
+        section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            color: #087f5b;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .contenedor {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            width: 280px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0002;
+        }
+
+        .tarjeta h3 {
+            color: #087f5b;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta p {
+            line-height: 1.5;
+        }
+
+        .icono {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .datos {
+            background: #d8f3e5;
+        }
+
+        button {
+            background: #087f5b;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #075c43;
+        }
+
+        input, textarea {
+            width: 90%;
+            max-width: 450px;
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        footer {
+            background: #075c43;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        #mensaje {
+            margin-top: 15px;
+            color: #087f5b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 CHIAPAS SALUDABLE</h1>
+    <p>Por una comunidad más sana, fuerte y saludable</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#salud">Salud</a>
+    <a href="#prevencion">Prevención</a>
+    <a href="#participa">Participa</a>
+</nav>
+
+<div class="portada" id="inicio">
+    <h2>¡La salud de Chiapas es responsabilidad de todos!</h2>
+    <p>Construyamos un futuro donde todas las familias
+    tengan acceso a una vida saludable.</p>
+    <button onclick="location.href='#objetivo'">
+        Conoce nuestro proyecto
+    </button>
+</div>
+
+<section id="objetivo">
+    <h2>🎯 Nuestro objetivo</h2>
+    <p>
+        Promover el bienestar de las comunidades de Chiapas
+        mediante la educación para la salud, la prevención
+        de enfermedades, la alimentación adecuada y el
+        acceso a información sobre servicios médicos.
+    </p>
+</section>
+
+<section id="salud">
+    <h2>💚 Áreas que queremos mejorar</h2>
+
+    <div class="contenedor">
+
+        <div class="tarjeta">
+            <div class="icono">🥗</div>
+            <h3>Alimentación saludable</h3>
+            <p>
+                Fomentar el consumo de frutas, verduras,
+                alimentos nutritivos y productos locales.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🏃</div>
+            <h3>Actividad física</h3>
+            <p>
+                Promover el ejercicio diario, los deportes
+                y las actividades recreativas.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">💧</div>
+            <h3>Agua e higiene</h3>
+            <p>
+                Impulsar el consumo de agua segura,
+                el lavado de manos y el saneamiento.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🏥</div>
+            <h3>Atención médica</h3>
+            <p>
+                Difundir información sobre vacunación,
+                revisiones médicas y centros de salud.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="datos" id="prevencion">
+    <h2>🩺 Consejos para prevenir enfermedades</h2>
+
+    <div class="contenedor">
+
+        <div class="tarjeta">
+            <h3>Prevención del dengue</h3>
+            <p>
+                Elimina recipientes con agua estancada,
+                utiliza repelente y coloca mosquiteros.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Prevención de infecciones</h3>
+            <p>
+                Lava tus manos frecuentemente, consume
+                agua segura y mantén limpios los alimentos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Salud preventiva</h3>
+            <p>
+                Acude a revisiones médicas, mantén tus
+                vacunas al día y no ignores síntomas.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>🌎 Nuestra propuesta para Chiapas</h2>
+    <p>
+        Queremos impulsar jornadas de salud en comunidades,
+        campañas de vacunación, talleres de nutrición,
+        actividades deportivas y programas de educación
+        sobre higiene y prevención.
+    </p>
+</section>
+
+<section id="participa">
+    <h2>📢 ¡Tu opinión importa!</h2>
+    <p>
+        Comparte una propuesta para mejorar la salud
+        de tu comunidad.
+    </p>
+
+    <input type="text" id="nombre"
+    placeholder="Escribe tu nombre">
+
+    <br>
+
+    <textarea id="idea" rows="4"
+    placeholder="¿Qué mejorarías en tu comunidad?"></textarea>
+
+    <br>
+
+    <button onclick="enviarIdea()">
+        Enviar propuesta
+    </button>
+
+    <p id="mensaje"></p>
+</section>
+
+<footer>
+    <h3>🌿 CHIAPAS SALUDABLE</h3>
+    <p>La salud es un derecho, cuidarla es compromiso de todos.</p>
+    <p>Proyecto social para el bienestar de Chiapas, México.</p>
+    <p>© 2026 - Todos los derechos reservados.</p>
+</footer>
+
+<script>
+    function enviarIdea() {
+        let nombre = document.getElementById("nombre").value;
+        let idea = document.getElementById("idea").value;
+        let mensaje = document.getElementById("mensaje");
+
+        if (nombre.trim() === "" || idea.trim() === "") {
+            mensaje.style.color = "red";
+            mensaje.innerHTML =
+                "Por favor, completa todos los campos.";
+        } else {
+            mensaje.style.color = "#087f5b";
+            mensaje.innerHTML =
+                "¡Gracias " + nombre +
+                "! Tu propuesta ha sido recibida en esta página.";
+            
+            document.getElementById("nombre").value = "";
+            document.getElementById("idea").value = "";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equisueldo | Finanzas para todos</title>
+<meta name="description" content="Equisueldo busca ayudar a trabajadores con ingresos bajos a mejorar sus finanzas personales con inteligencia artificial.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #174c3a;
+  --green2: #246a4d;
+  --mint: #bde8ce;
+  --cream: #f8f7f1;
+  --dark: #172c24;
+  --muted: #66766d;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Manrope', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 88%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* NAV */
+
+.navbar {
+  height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #75a98b;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  color: #4b6156;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--green2);
+}
+
+.nav-button {
+  background: var(--green);
+  color: white !important;
+  padding: 12px 20px;
+  border-radius: 50px;
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding: 75px 0 95px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.tag {
+  display: inline-block;
+  background: #e1eee4;
+  color: var(--green2);
+  border-radius: 50px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.07;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #68a27c;
+}
+
+.hero-text {
+  max-width: 560px;
+}
+
+.hero-text > p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: 32px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 16px 24px;
+  background: var(--green);
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  background: var(--green2);
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 16px 24px;
+  border: 1px solid #d4ddd5;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-secondary:hover {
+  background: white;
+}
+
+/* HERO VISUAL */
+
+.visual {
+  min-height: 430px;
+  background: #dcebdd;
+  border-radius: 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-circle {
+  width: 270px;
+  height: 270px;
+  background: #b9dfc3;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.visual-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 30px;
+}
+
+.plant {
+  font-size: 100px;
+  display: block;
+  margin-bottom: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.visual-content h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.visual-content p {
+  color: #4e6c5b;
+  max-width: 250px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+.float-card {
+  position: absolute;
+  background: white;
+  padding: 15px 18px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px #174c3a14;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.card-top {
+  top: 30px;
+  right: 25px;
+}
+
+.card-bottom {
+  bottom: 30px;
+  left: 25px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* PROBLEM */
+
+.problem {
+  background: #173d30;
+  color: white;
+  padding: 100px 0;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #82c49a;
+  margin-bottom: 20px;
+}
+
+.problem h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  max-width: 800px;
+  margin-bottom: 25px;
+}
+
+.problem .description {
+  color: #c5d7cc;
+  line-height: 1.8;
+  font-size: 17px;
+  max-width: 750px;
+}
+
+.problem-grid {
+  margin-top: 55px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.problem-item {
+  border: 1px solid #426455;
+  padding: 27px;
+  border-radius: 20px;
+  background: #204b3b;
+}
+
+.problem-item .icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.problem-item h3 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.problem-item p {
+  color: #c5d7cc;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* SOLUTION */
+
+.section {
+  padding: 100px 0;
+}
+
+.section-heading {
+  max-width: 750px;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -2px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.solution-card {
+  background: white;
+  border-radius: 24px;
+  padding: 35px;
+  transition: .3s;
+  border: 1px solid #eef0e9;
+}
+
+.solution-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px #00000008;
+}
+
+.solution-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: #e5f1e5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.solution-card h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.solution-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* HOW */
+
+.how {
+  background: #e9efe5;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step {
+  padding: 30px;
+  background: var(--cream);
+  border-radius: 24px;
+}
+
+.step-number {
+  font-family: 'Manrope', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  color: #83b390;
+  margin-bottom: 20px;
+}
+
+.step h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.step p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* AUDIENCE */
+
+.audience {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.audience-visual {
+  background: #d8ead8;
+  min-height: 380px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px;
+}
+
+.audience-visual span {
+  font-size: 100px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.audience-visual p {
+  font-size: 21px;
+  font-weight: 700;
+  max-width: 300px;
+  color: var(--green);
+}
+
+.audience-text h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+.audience-text > p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.audience-list {
+  list-style: none;
+}
+
+.audience-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e5dd;
+  font-weight: 600;
+}
+
+.audience-list li::before {
+  content: "✓";
+  color: #3b9065;
+  font-weight: 800;
+  margin-right: 12px;
+}
+
+/* MISSION */
+
+.mission {
+  background: #d7ebd9;
+  padding: 90px 0;
+  text-align: center;
+}
+
+.mission h2 {
+  font-size: clamp(35px, 5vw, 55px);
+  max-width: 850px;
+  margin: 0 auto 25px;
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+
+.mission p {
+  max-width: 650px;
+  margin: auto;
+  color: #4f6c59;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+  background: #173d30;
+  color: white;
+  padding: 55px 0 30px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding-bottom: 35px;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.footer-text {
+  color: #c3d6cb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-bottom {
+  border-top: 1px solid #426455;
+  padding-top: 25px;
+  color: #c3d6cb;
+  font-size: 13px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    min-height: 350px;
+  }
+
+  .problem-grid, .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .audience {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    width: 90%;
+  }
+
+  .navbar {
+    height: 75px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    padding: 25px;
+    display: none;
+    flex-direction: column;
+    z-index: 10;
+    box-shadow: 0 15px 20px #00000008;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 50px 0 70px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .visual {
+    min-height: 320px;
+  }
+
+  .visual-circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .plant {
+    font-size: 75px;
+  }
+
+  .card-top {
+    top: 15px;
+    right: 15px;
+  }
+
+  .card-bottom {
+    bottom: 15px;
+    left: 15px;
+  }
+
+  .section, .problem {
+    padding: 70px 0;
+  }
+
+  .solution-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solution-card, .step {
+    padding: 25px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons a {
+    text-align: center;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="container navbar">
+  <a href="#inicio" class="logo">Equi<span>sueldo</span> 🌱</a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#problema">El problema</a>
+    <a href="#solucion">La solución</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#nosotros">Nuestro propósito</a>
+    <a href="#nosotros" class="nav-button">Conócenos</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="container hero" id="inicio">
+
+  <div class="hero-text reveal">
+    <div class="tag">🌱 Tecnología con propósito social</div>
+
+    <h1>Tu sueldo no define <span>tu futuro.</span></h1>
+
+    <p>
+      Equisueldo nace para ayudar a trabajadores con ingresos bajos
+      a mejorar su bienestar financiero, tomar mejores decisiones
+      y construir nuevas oportunidades.
+    </p>
+
+    <div class="buttons">
+      <a href="#solucion" class="btn-primary">Descubre Equisueldo →</a>
+      <a href="#problema" class="btn-secondary">Conoce nuestro propósito</a>
+    </div>
+  </div>
+
+  <div class="visual reveal">
+    <div class="visual-circle"></div>
+
+    <div class="float-card card-top">
+      ✨ Nuevas oportunidades
+    </div>
+
+    <div class="visual-content">
+      <span class="plant">🌱</span>
+      <h3>Crecer también es financiero.</h3>
+      <p>Pequeños pasos. Grandes cambios.</p>
+    </div>
+
+    <div class="float-card card-bottom">
+      💚 Finanzas más accesibles
+    </div>
+  </div>
+
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problema">
+  <div class="container reveal">
+
+    <div class="section-label">El problema</div>
+
+    <h2>Trabajar duro no siempre significa vivir con tranquilidad financiera.</h2>
+
+    <p class="description">
+      Muchas personas trabajan diariamente para sostener sus hogares,
+      pero enfrentan dificultades para administrar sus ingresos, cubrir
+      necesidades, ahorrar o encontrar alternativas que les permitan
+      mejorar su situación económica. La falta de orientación financiera
+      accesible puede hacer aún más difícil este camino.
+    </p>
+
+    <div class="problem-grid">
+
+      <div class="problem-item">
+        <div class="icon">💸</div>
+        <h3>Ingresos limitados</h3>
+        <p>
+          Los ingresos pueden no ser suficientes para cubrir todos los
+          gastos y necesidades del hogar.
+        </p>
+      </div>
+
+      <div class="problem-item">
+        <div class="icon">📉</div>
+        <h3>Desorganización financiera</h3>
+        <p>
+          Sin herramientas sencillas, planificar gastos, ahorro y deudas
+          puede convertirse en un reto.
+        </p>
+      </div>
+
+      <div class="problem-item">
+        <div class="icon">🚪</div>
+        <h3>Oportunidades limitadas</h3>
+        <p>
+          Acceder a orientación y alternativas para mejorar los ingresos
+          no siempre es sencillo.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section container" id="solucion">
+
+  <div class="section-heading reveal">
+    <div class="section-label">Nuestra solución</div>
+
+    <h2>Una inteligencia artificial al servicio de tu bienestar.</h2>
+
+    <p>
+      Equisueldo es un proyecto que busca acercar la orientación
+      financiera a quienes más la necesitan, utilizando inteligencia
+      artificial para hacerla más sencilla, práctica y accesible.
+    </p>
+  </div>
+
+  <div class="solution-grid">
+
+    <div class="solution-card reveal">
+      <div class="solution-icon">🧠</div>
+      <h3>Orientación personalizada</h3>
+      <p>
+        Un agente de inteligencia artificial diseñado para comprender
+        las necesidades financieras de cada trabajador y ofrecer
+        recomendaciones adaptadas a su contexto.
+      </p>
+    </div>
+
+    <div class="solution-card reveal">
+      <div class="solution-icon">📊</div>
+      <h3>Organización del dinero</h3>
+      <p>
+        Facilitar la planificación de ingresos, gastos y compromisos
+        financieros para ayudar a las personas a tener mayor claridad
+        sobre su dinero.
+      </p>
+    </div>
+
+    <div class="solution-card reveal">
+      <div class="solution-icon">🌱</div>
+      <h3>Desarrollo financiero</h3>
+      <p>
+        Promover hábitos saludables, objetivos de ahorro y decisiones
+        que contribuyan a construir una mayor estabilidad económica.
+      </p>
+    </div>
+
+    <div class="solution-card reveal">
+      <div class="solution-icon">🚀</div>
+      <h3>Mejores oportunidades</h3>
+      <p>
+        Explorar ideas, habilidades y alternativas para que los usuarios
+        puedan identificar formas potenciales de aumentar sus ingresos.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="section how" id="funciones">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-label">¿Cómo funcionará?</div>
+      <h2>Un acompañamiento en cada paso.</h2>
+      <p>
+        Queremos que mejorar tus finanzas sea un proceso comprensible,
+        cercano y que puedas construir poco a poco.
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step reveal">
+        <div class="step-number">01</div>
+        <h3>Conoce tu situación</h3>
+        <p>
+          Identifica tus ingresos, gastos, prioridades y objetivos
+          financieros para entender dónde estás.
+        </p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">02</div>
+        <h3>Construye un plan</h3>
+        <p>
+          Obtén orientación para organizar tu dinero, planificar tus
+          metas y tomar decisiones más informadas.
+        </p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">03</div>
+        <h3>Crece a tu ritmo</h3>
+        <p>
+          Aprende, mejora tus hábitos y explora nuevas oportunidades
+          para avanzar hacia un mayor bienestar.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="section container" id="nosotros">
+
+  <div class="audience">
+
+    <div class="audience-visual reveal">
+      <div>
+        <span>🤝</span>
+        <p>Las oportunidades financieras deben ser para todos.</p>
+      </div>
+    </div>
+
+    <div class="audience-text reveal">
+      <div class="section-label">¿A quién ayudamos?</div>
+
+      <h2>Para quienes quieren avanzar, sin importar cuánto ganen.</h2>
+
+      <p>
+        Equisueldo está pensado especialmente para trabajadores con
+        ingresos bajos que buscan herramientas accesibles para mejorar
+        su situación económica y tomar el control de sus finanzas.
+      </p>
+
+      <ul class="audience-list">
+        <li>Trabajadores con ingresos limitados</li>
+        <li>Personas que desean organizar sus gastos</li>
+        <li>Personas que buscan aprender a ahorrar</li>
+        <li>Trabajadores que desean explorar nuevas fuentes de ingreso</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="container reveal">
+    <div class="section-label">Nuestra misión</div>
+
+    <h2>Transformar la manera en que las personas se relacionan con su dinero.</h2>
+
+    <p>
+      Creemos que la tecnología puede ser una herramienta para reducir
+      barreras, acercar el conocimiento financiero y brindar nuevas
+      posibilidades a quienes buscan construir un futuro más estable.
+      Equisueldo es un paso hacia un bienestar financiero más accesible.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+      <div>
+        <div class="footer-logo">Equisueldo 🌱</div>
+        <p class="footer-text">
+          Tecnología, inclusión y bienestar financiero.
+        </p>
+      </div>
+
+      <div class="footer-text">
+        Un proyecto pensado para crecer contigo.
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Equisueldo · Proyecto en desarrollo
+    </div>
+
+  </div>
+</footer>
+
+<script>
+// Menú móvil
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+// Cerrar menú al seleccionar una opción
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+// Animaciones al aparecer en pantalla
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>

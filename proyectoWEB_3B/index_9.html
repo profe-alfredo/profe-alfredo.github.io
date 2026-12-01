@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BosqueVivo | Un futuro más verde</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f1f8e9;
+    color: #25452b;
+}
+
+/* ENCABEZADO */
+header {
+    background: #174c32;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a8df65;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #a8df65;
+}
+
+/* PORTADA */
+.hero {
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+    background:
+    linear-gradient(rgba(9,55,32,.75), rgba(9,55,32,.75)),
+    url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80')
+    center/cover;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    margin-bottom: 15px;
+    animation: aparecer 1.5s ease;
+}
+
+.hero h1 span {
+    color: #a8df65;
+}
+
+.hero p {
+    font-size: 21px;
+    max-width: 650px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #a8df65;
+    color: #174c32;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: scale(1.08);
+}
+
+/* SECCIONES */
+section {
+    padding: 75px 10%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #23633c;
+}
+
+.descripcion {
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* TARJETAS */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #00000012;
+    transition: .4s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px #00000020;
+}
+
+.icono {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.tarjeta h3 {
+    margin-bottom: 12px;
+    color: #347a42;
+}
+
+/* VIDEOS */
+.videos {
+    background: #dcefd3;
+}
+
+.video-contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.video {
+    background: #174c32;
+    padding: 12px;
+    border-radius: 15px;
+    color: white;
+}
+
+.video video {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.video p {
+    padding: 12px;
+    font-weight: bold;
+}
+
+/* MENSAJE */
+.mensaje {
+    background: #205c39;
+    color: white;
+}
+
+.mensaje h2 {
+    color: #b5e77b;
+}
+
+.frase {
+    font-size: 27px;
+    font-weight: bold;
+    max-width: 800px;
+    margin: 25px auto;
+    line-height: 1.5;
+}
+
+/* ANIMACION */
+.arbol {
+    font-size: 65px;
+    display: inline-block;
+    animation: crecer 2s infinite alternate;
+}
+
+@keyframes crecer {
+    from { transform: scale(.9); }
+    to { transform: scale(1.15); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PIE */
+footer {
+    background: #123c29;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+footer span {
+    color: #a8df65;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 14px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌳 Bosque<span>Vivo</span></div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#proyecto">Proyecto</a>
+        <a href="#videos">Videos</a>
+        <a href="#sueno">Nuestro sueño</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+<div class="hero" id="inicio">
+    <h1>¡Dale vida a <span>nuestro planeta!</span></h1>
+
+    <p>
+        No hay árboles y eso nos preocupa.
+        Es momento de actuar, unirnos y construir
+        un futuro más verde.
+    </p>
+
+    <a href="#proyecto" class="btn">Conoce nuestro proyecto 🌱</a>
+</div>
+
+<!-- PROYECTO -->
+<section id="proyecto">
+    <h2>¿Qué es BosqueVivo?</h2>
+
+    <p class="descripcion">
+        Somos un proyecto que busca inspirar a niños y jóvenes
+        a cuidar el medio ambiente mediante campañas de
+        reforestación, videos y animaciones educativas.
+        Queremos demostrar que cada árbol cuenta y que
+        juntos podemos cambiar el mundo.
+    </p>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <div class="icono">🌳</div>
+            <h3>Reforestación</h3>
+            <p>Plantamos árboles para recuperar nuestros espacios naturales.</p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🎬</div>
+            <h3>Videos y animaciones</h3>
+            <p>Mostramos cómo reforestar de una manera divertida y educativa.</p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🤝</div>
+            <h3>Solidaridad</h3>
+            <p>Aprendimos que trabajar juntos hace posible grandes cambios.</p>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🌎</div>
+            <h3>Un futuro verde</h3>
+            <p>Inspiramos a las nuevas generaciones a proteger el planeta.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="videos" id="videos">
+
+    <h2>¡Así reforestamos! 🌱</h2>
+
+    <p class="descripcion">
+        Cada árbol que plantamos representa una oportunidad
+        para darle vida a nuestro planeta.
+    </p>
+
+    <div class="video-contenedor">
+
+        <div class="video">
+            <video controls poster="">
+                <source src="video1.mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+            <p>🌱 Plantando nuevos árboles</p>
+        </div>
+
+        <div class="video">
+            <video controls>
+                <source src="video2.mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+            <p>🌳 Nuestra campaña de reforestación</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SUEÑO -->
+<section id="sueno" class="mensaje">
+
+    <div class="arbol">🌳</div>
+
+    <h2>Nuestro gran sueño</h2>
+
+    <p class="frase">
+        "Queremos inspirar a los jóvenes a reforestar
+        mediante campañas que despierten sus ganas
+        de cuidar y transformar el mundo."
+    </p>
+
+    <p class="descripcion">
+        Creemos que no necesitamos ser adultos para
+        hacer la diferencia. Cada pequeña acción puede
+        convertirse en un gran cambio.
+    </p>
+
+    <br><br>
+
+    <a href="#inicio" class="btn">¡Únete a BosqueVivo! 🌿</a>
+
+</section>
+
+<footer>
+    <p>🌳 <span>BosqueVivo</span> — Sembrando hoy el futuro de mañana.</p>
+    <p>© 2026 | ¡Unidos por un planeta más verde!</p>
+</footer>
+
+</body>
+</html>

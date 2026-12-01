@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EquiSueldo | Salarios justos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fc;
+    color: #20243a;
+    line-height: 1.6;
+}
+
+header {
+    background: #29234f;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+nav {
+    background: #5145a5;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #c9f2df;
+}
+
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #e9e6ff, #d8f7e9);
+}
+
+.hero h2 {
+    font-size: 42px;
+    color: #5145a5;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #6558d3;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background: #42368f;
+}
+
+section {
+    padding: 60px 8%;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #5145a5;
+}
+
+.descripcion {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+}
+
+.tarjeta h3 {
+    color: #6558d3;
+    margin-bottom: 12px;
+}
+
+.fondo {
+    background: #eae8ff;
+}
+
+.frase {
+    background: #29234f;
+    color: white;
+    padding: 35px;
+    text-align: center;
+    font-size: 23px;
+    border-radius: 15px;
+    margin-top: 35px;
+}
+
+.calculadora {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+.calculadora label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.calculadora input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.calculadora button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: #6558d3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.calculadora button:hover {
+    background: #42368f;
+}
+
+#resultado {
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #5145a5;
+}
+
+footer {
+    background: #29234f;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width: 600px) {
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚖️ EquiSueldo</h1>
+    <p>Por un salario justo para todos</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#problema">El problema</a>
+    <a href="#consecuencias">Consecuencias</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#soluciones">Soluciones</a>
+</nav>
+
+<div class="hero" id="inicio">
+    <h2>¡El trabajo merece un sueldo justo!</h2>
+    <p>
+        Miles de trabajadores realizan grandes esfuerzos todos los días,
+        pero no reciben un salario adecuado por su trabajo.
+        La injusticia salarial afecta su economía, su bienestar
+        y el futuro de sus familias.
+    </p>
+    <a href="#problema" class="boton">Conoce más</a>
+</div>
+
+<section id="problema">
+    <h2>¿Qué es la injusticia salarial?</h2>
+
+    <p class="descripcion">
+        La injusticia salarial ocurre cuando los trabajadores no reciben
+        una remuneración justa por las actividades que realizan.
+        Algunas personas trabajan largas jornadas, cumplen con muchas
+        responsabilidades y aun así reciben pagos insuficientes.
+        También existen diferencias salariales injustificadas por
+        discriminación, género u otras características personales.
+    </p>
+
+    <div class="contenedor">
+
+        <div class="tarjeta">
+            <h3>💰 Sueldos insuficientes</h3>
+            <p>
+                Algunos trabajadores ganan tan poco que tienen dificultades
+                para pagar alimentos, vivienda, transporte y servicios básicos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>⚖️ Desigualdad salarial</h3>
+            <p>
+                Existen personas que realizan trabajos de igual valor
+                pero reciben diferentes salarios sin una razón objetiva.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>👷 Falta de reconocimiento</h3>
+            <p>
+                Muchos empleados se esfuerzan diariamente y cumplen
+                responsabilidades importantes sin recibir aumentos
+                o reconocimiento por su trabajo.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="frase">
+        "Detrás de cada trabajador existe una persona que merece
+        respeto, dignidad y una remuneración justa."
+    </div>
+</section>
+
+<section class="fondo" id="consecuencias">
+    <h2>Consecuencias de los sueldos injustos</h2>
+
+    <div class="contenedor">
+
+        <div class="tarjeta">
+            <h3>🏠 Problemas económicos</h3>
+            <p>
+                Los bajos salarios dificultan cubrir las necesidades
+                básicas de los trabajadores y sus familias.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>😟 Estrés y preocupación</h3>
+            <p>
+                La falta de dinero puede provocar preocupación,
+                inseguridad y dificultades para vivir tranquilamente.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>⏰ Jornadas adicionales</h3>
+            <p>
+                Algunos trabajadores buscan otros empleos o más horas
+                de trabajo para conseguir ingresos suficientes.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>📉 Menos oportunidades</h3>
+            <p>
+                Un salario insuficiente puede impedir ahorrar,
+                estudiar o mejorar las condiciones de vida.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="calculadora">
+    <h2>Calculadora de diferencias salariales</h2>
+
+    <p class="descripcion">
+        Compara dos sueldos mensuales y descubre cuánto dinero
+        existe de diferencia entre ambos.
+    </p>
+
+    <div class="calculadora">
+
+        <label for="sueldo1">Sueldo del trabajador A (MXN):</label>
+        <input type="number" id="sueldo1" placeholder="Ejemplo: 15000" min="0">
+
+        <label for="sueldo2">Sueldo del trabajador B (MXN):</label>
+        <input type="number" id="sueldo2" placeholder="Ejemplo: 10000" min="0">
+
+        <button onclick="calcular()">Comparar sueldos</button>
+
+        <div id="resultado" aria-live="polite"></div>
+
+    </div>
+</section>
+
+<section class="fondo" id="soluciones">
+    <h2>¿Cómo podemos combatir la injusticia salarial?</h2>
+
+    <div class="contenedor">
+
+        <div class="tarjeta">
+            <h3>1. Salarios dignos</h3>
+            <p>
+                Promover remuneraciones que permitan a los trabajadores
+                cubrir sus necesidades básicas.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>2. Igualdad de oportunidades</h3>
+            <p>
+                Evitar la discriminación y garantizar que todas las
+                personas puedan acceder a mejores oportunidades laborales.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>3. Transparencia</h3>
+            <p>
+                Las empresas deben establecer criterios claros
+                para determinar los salarios y los aumentos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>4. Respeto a los trabajadores</h3>
+            <p>
+                Reconocer el esfuerzo, las capacidades y los derechos
+                de todas las personas trabajadoras.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="frase">
+        ¡Un salario justo no es un privilegio, es parte de un trabajo digno!
+    </div>
+</section>
+
+<footer>
+    <h2 style="color:white;">EquiSueldo ⚖️</h2>
+    <p>Por la igualdad, el respeto y los salarios justos.</p>
+    <p>© 2026 EquiSueldo | Proyecto educativo</p>
+</footer>
+
+<script>
+function calcular() {
+
+    const sueldo1 = Number(document.getElementById("sueldo1").value);
+    const sueldo2 = Number(document.getElementById("sueldo2").value);
+    const resultado = document.getElementById("resultado");
+
+    if (
+        document.getElementById("sueldo1").value === "" ||
+        document.getElementById("sueldo2").value === "" ||
+        sueldo1 < 0 || sueldo2 < 0
+    ) {
+        resultado.innerHTML = "Por favor, introduce dos sueldos válidos.";
+        return;
+    }
+
+    const diferencia = Math.abs(sueldo1 - sueldo2);
+    const mayor = Math.max(sueldo1, sueldo2);
+    const porcentaje = mayor === 0 ? 0 : (diferencia / mayor) * 100;
+
+    const formato = new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        maximumFractionDigits: 0
+    });
+
+    if (diferencia === 0) {
+        resultado.innerHTML =
+            "¡Ambos trabajadores reciben el mismo sueldo!";
+    } else {
+        resultado.innerHTML =
+            "La diferencia es de " + formato.format(diferencia) +
+            ". El sueldo menor está " + porcentaje.toFixed(1) +
+            "% por debajo del sueldo mayor.";
+    }
+}
+</script>
+
+</body>
+</html>

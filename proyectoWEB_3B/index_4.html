@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BosqueVivo | Cuidemos el planeta</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f8f1;
+    color: #263d2c;
+}
+
+header {
+    background: #174d2a;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 35px;
+}
+
+nav {
+    background: #236b3c;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b9f6ca;
+}
+
+.inicio {
+    background: linear-gradient(#0006, #0006),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
+}
+
+.inicio h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.inicio p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.boton {
+    display: inline-block;
+    background: #4caf50;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.boton:hover {
+    background: #2e7d32;
+}
+
+section {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+section h2 {
+    color: #236b3c;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.contenedor {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.tarjeta h3 {
+    color: #236b3c;
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    line-height: 1.6;
+}
+
+form {
+    background: white;
+    max-width: 450px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+footer {
+    background: #174d2a;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+#mensaje {
+    margin-top: 15px;
+    color: #236b3c;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌳 BosqueVivo</h1>
+    <p>Un árbol hoy, un futuro mejor mañana</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#voluntarios">Voluntarios</a>
+    <a href="#reportes">Reportar</a>
+</nav>
+
+<div class="inicio" id="inicio">
+    <h2>¡Hagamos crecer un mundo verde!</h2>
+    <p>Únete a nuestra comunidad y ayuda a recuperar los espacios naturales.</p>
+    <a href="#voluntarios" class="boton">Ser voluntario</a>
+    <a href="#reportes" class="boton">Reportar un lugar</a>
+</div>
+
+<section id="nosotros">
+    <h2>¿Quiénes somos?</h2>
+    <p>
+        BosqueVivo es un proyecto tecnológico creado por el
+        Equipo 3 - Preparatoria, que busca promover la reforestación
+        y crear una comunidad comprometida con el medio ambiente.
+    </p>
+    <p style="margin-top:15px;">
+        Queremos conectar a personas que desean cuidar nuestro planeta,
+        organizar jornadas de plantación y recuperar espacios verdes.
+    </p>
+</section>
+
+<section id="proyectos">
+    <h2>Nuestros objetivos</h2>
+
+    <div class="contenedor">
+        <div class="tarjeta">
+            <h3>🌱 Reforestación</h3>
+            <p>Promover la plantación de árboles en lugares que necesitan recuperar sus áreas verdes.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🤝 Comunidad</h3>
+            <p>Conectar voluntarios que compartan el interés por proteger la naturaleza.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🌎 Conciencia ambiental</h3>
+            <p>Motivar a las personas a cuidar el planeta mediante actividades ecológicas.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>🎁 Dinámicas y sorteos</h3>
+            <p>Incentivar la participación mediante retos, actividades y sorteos ecológicos.</p>
+        </div>
+    </div>
+</section>
+
+<section id="voluntarios">
+    <h2>🌿 Únete como voluntario</h2>
+    <p>Regístrate y participa en nuestras jornadas de reforestación.</p>
+
+    <form id="formVoluntario">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="correo" placeholder="Correo electrónico" required>
+        <input type="number" id="edad" placeholder="Edad" min="1" required>
+
+        <select id="actividad" required>
+            <option value="">¿Cómo deseas participar?</option>
+            <option>Plantar árboles</option>
+            <option>Organizar jornadas</option>
+            <option>Difundir el proyecto</option>
+            <option>Cuidar árboles</option>
+        </select>
+
+        <button class="boton" type="submit">Registrarme</button>
+        <p id="mensaje"></p>
+    </form>
+</section>
+
+<section id="reportes">
+    <h2>📍 Reporta un lugar</h2>
+    <p>¿Conoces un espacio que necesita árboles? ¡Cuéntanos!</p>
+
+    <form id="formReporte">
+        <input type="text" id="lugar" placeholder="Nombre del lugar" required>
+        <input type="text" id="ubicacion" placeholder="Ciudad o dirección" required>
+        <textarea id="descripcion" placeholder="Describe por qué necesita árboles..." required></textarea>
+
+        <button class="boton" type="submit">Enviar reporte</button>
+        <p id="mensajeReporte"></p>
+    </form>
+</section>
+
+<section>
+    <h2>💚 Nuestro compromiso</h2>
+    <p>
+        Cada árbol representa una oportunidad para construir
+        un futuro más limpio, saludable y sostenible.
+    </p>
+    <h3 style="margin-top:20px;color:#236b3c;">
+        ¡Pequeñas acciones pueden cambiar el mundo!
+    </h3>
+</section>
+
+<footer>
+    <h3>🌳 BosqueVivo</h3>
+    <p>Proyecto 4-B | Equipo 3 - Preparatoria</p>
+    <p>Juntos por un planeta más verde 💚</p>
+</footer>
+
+<script>
+document.getElementById("formVoluntario").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let actividad = document.getElementById("actividad").value;
+
+    document.getElementById("mensaje").textContent =
+        "¡Gracias " + nombre + "! Tu registro como voluntario ha sido recibido para: " + actividad + ". 🌱";
+
+    this.reset();
+});
+
+document.getElementById("formReporte").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let lugar = document.getElementById("lugar").value;
+
+    document.getElementById("mensajeReporte").textContent =
+        "¡Gracias! El reporte de " + lugar + " ha sido recibido. 🌳";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

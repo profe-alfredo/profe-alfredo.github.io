@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BosqueVivo conecta comunidades para identificar zonas que necesitan árboles y organizar actividades de reforestación.">
+  <title>BosqueVivo | Hagamos crecer el cambio</title>
+  <style>
+    :root {
+      --green-900: #143d2b;
+      --green-800: #1d5638;
+      --green-700: #287348;
+      --green-500: #55a66b;
+      --green-100: #e8f4e9;
+      --cream: #fbfaf4;
+      --ink: #20352a;
+      --muted: #64766a;
+      --white: #fff;
+      --gold: #f4c95d;
+      --shadow: 0 16px 45px rgba(20, 61, 43, .11);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding: 13px max(5%, calc((100% - 1160px)/2));
+      background: rgba(251,250,244,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(20,61,43,.08);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; color: var(--green-900); font-size: 1.2rem; }
+    .brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px; background: var(--green-100); font-size: 1.35rem; }
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a { text-decoration: none; color: var(--muted); font-size: .93rem; font-weight: 700; }
+    .nav a:hover { color: var(--green-700); }
+    .menu-button { display: none; border: 0; background: var(--green-100); color: var(--green-900); padding: 9px 12px; border-radius: 10px; font-size: 1.2rem; }
+    .hero {
+      min-height: 590px; display: grid; align-items: center; position: relative; overflow: hidden;
+      color: white; background: linear-gradient(90deg, rgba(10,43,28,.91), rgba(10,43,28,.66) 52%, rgba(10,43,28,.18)),
+      url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=85") center/cover;
+    }
+    .hero-inner { width: min(1160px, 90%); margin: auto; padding: 85px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; background: rgba(255,255,255,.10); font-size: .83rem; font-weight: 800; letter-spacing: .04em; }
+    h1 { max-width: 730px; margin: 22px 0 18px; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .99; letter-spacing: -.055em; }
+    .hero p { max-width: 620px; color: rgba(255,255,255,.88); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 13px 21px; background: var(--green-700); color: white; text-decoration: none; font: inherit; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); background: var(--green-800); box-shadow: 0 9px 20px rgba(0,0,0,.13); }
+    .btn-light { background: white; color: var(--green-900); }
+    .btn-light:hover { background: var(--green-100); }
+    .btn-gold { background: var(--gold); color: #27351f; }
+    .btn-gold:hover { background: #ffda78; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    .intro { padding: 76px 0 28px; text-align: center; }
+    .kicker { color: var(--green-700); font-size: .78rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 8px 0 14px; color: var(--green-900); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.035em; }
+    .intro p, .section-lead { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 1.06rem; }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 35px 0 70px; }
+    .problem-grid img { width: 100%; height: 360px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .problem-copy { padding: 12px 0; }
+    .problem-copy p { color: var(--muted); }
+    .callout { border-left: 4px solid var(--gold); padding: 12px 17px; margin-top: 22px; background: #fff7df; border-radius: 0 13px 13px 0; color: #5e4a1c; font-weight: 700; }
+    .steps-section { background: var(--green-100); padding: 72px 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 34px; }
+    .step-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(20,61,43,.07); }
+    .step-card img { width: 100%; height: 185px; object-fit: cover; }
+    .step-content { padding: 22px; }
+    .step-number { display: inline-grid; place-items: center; width: 34px; height: 34px; background: var(--green-100); color: var(--green-800); border-radius: 50%; font-weight: 900; }
+    .step-content h3 { margin: 12px 0 5px; color: var(--green-900); }
+    .step-content p { margin: 0; color: var(--muted); }
+    .forms-area { padding: 76px 0; }
+    .forms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 35px; align-items: start; }
+    .form-card { padding: 27px; background: white; border: 1px solid #e6eee5; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .form-card h3 { margin: 0 0 8px; color: var(--green-900); font-size: 1.35rem; }
+    .form-card > p { margin-top: 0; color: var(--muted); font-size: .94rem; }
+    label { display: block; margin: 14px 0 6px; color: var(--green-900); font-size: .9rem; font-weight: 800; }
+    input, select, textarea { width: 100%; padding: 12px 13px; border: 1px solid #cfddd0; border-radius: 11px; background: #fcfdfb; color: var(--ink); font: inherit; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--green-500); box-shadow: 0 0 0 3px rgba(85,166,107,.15); }
+    textarea { min-height: 105px; resize: vertical; }
+    .hint { display: block; margin-top: 6px; color: var(--muted); font-size: .8rem; }
+    .form-card .btn { width: 100%; margin-top: 18px; }
+    .status { min-height: 26px; margin: 12px 0 0; color: var(--green-700); font-weight: 800; font-size: .92rem; }
+    .raffle { margin-top: 25px; padding: 23px; background: #fff7df; border: 1px solid #f4dfa1; border-radius: 18px; }
+    .raffle h3 { margin: 0 0 5px; color: #604b19; }
+    .raffle p { color: #6d5a2b; margin: 5px 0 13px; }
+    .raffle-count { font-weight: 900; color: #604b19; }
+    .raffle .btn { background: #e4b83f; color: #30270e; }
+    .raffle .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .winner { margin-top: 12px; padding: 12px; background: white; border-radius: 12px; color: #604b19; font-weight: 800; }
+    .dream { padding: 75px 0; text-align: center; color: white; background: linear-gradient(rgba(15,61,38,.88),rgba(15,61,38,.88)), url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80") center/cover; }
+    .dream h2 { color: white; }
+    .dream p { max-width: 750px; margin: 15px auto 25px; color: rgba(255,255,255,.88); font-size: 1.1rem; }
+    footer { padding: 28px 5%; text-align: center; background: #103c29; color: rgba(255,255,255,.85); }
+    footer strong { color: white; }
+    .notice { width: min(900px, 90%); margin: 0 auto 28px; padding: 13px 16px; border-radius: 12px; background: #eef4ff; color: #34517b; font-size: .88rem; }
+    @media (max-width: 780px) {
+      .nav { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 18px 5%; background: var(--cream); flex-direction: column; align-items: flex-start; box-shadow: var(--shadow); }
+      .nav.open { display: flex; }
+      .menu-button { display: block; }
+      .problem-grid, .forms-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .problem-grid img { height: 270px; }
+      .hero { min-height: 560px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-mark">🌳</span> BosqueVivo</a>
+    <button class="menu-button" id="menuButton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#problema">El problema</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#reporta">Reportar un lugar</a>
+      <a href="#voluntariado">Ser voluntario</a>
+    </nav>
+  </div>
+
+  <header class="hero" id="inicio">
+    <div class="hero-inner">
+      <span class="eyebrow">🌱 Una comunidad que hace crecer el cambio</span>
+      <h1>Más árboles.<br>Más comunidad.<br>Más futuro.</h1>
+      <p>Conectamos a personas que quieren recuperar espacios verdes. Encuentra un lugar que necesita árboles, conoce a tu comunidad y organicen una jornada de reforestación.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#voluntariado">Quiero participar <span aria-hidden="true">→</span></a>
+        <a class="btn btn-light" href="#reporta">Reportar una zona</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container" id="problema">
+      <div class="intro">
+        <span class="kicker">El cambio empieza cerca de casa</span>
+        <h2>¿Por qué existe BosqueVivo?</h2>
+        <p>Los árboles desaparecen y los espacios verdes se reducen. Muchas personas quieren ayudar, pero no siempre saben dónde hacen falta árboles o cómo organizarse.</p>
+      </div>
+      <div class="problem-grid">
+        <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1100&q=85" alt="Camino entre árboles de un bosque">
+        <div class="problem-copy">
+          <span class="kicker">Una idea sencilla con impacto</span>
+          <h2>De las ganas de ayudar a la acción colectiva</h2>
+          <p>Plantar un árbol es solo el comienzo. También necesitamos elegir lugares adecuados, organizarnos, cuidar los árboles y revisar que sigan creciendo.</p>
+          <div class="callout">BosqueVivo convierte la intención de ayudar en oportunidades para colaborar.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="como-funciona">
+      <div class="container">
+        <div class="intro" style="padding-top:0">
+          <span class="kicker">Así funciona</span>
+          <h2>Encuentra. Conecta. Reforesta.</h2>
+          <p>Tres pasos para que una buena idea se convierta en una actividad comunitaria.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Paisaje natural con áreas verdes">
+            <div class="step-content"><span class="step-number">1</span><h3>Encuentra un lugar</h3><p>Comparte una zona de tu comunidad donde consideres que hacen falta árboles.</p></div>
+          </article>
+          <article class="step-card">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Grupo de personas reunidas al aire libre">
+            <div class="step-content"><span class="step-number">2</span><h3>Conecta con personas</h3><p>Invita a vecinos, amistades y voluntarios que quieran participar.</p></div>
+          </article>
+          <article class="step-card">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80" alt="Manos cuidando una planta joven">
+            <div class="step-content"><span class="step-number">3</span><h3>Planta y da seguimiento</h3><p>Organicemos la jornada y cuidemos los árboles para que puedan crecer.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="forms-area container">
+      <div class="intro" style="padding-top:0">
+        <span class="kicker">Tu participación cuenta</span>
+        <h2>Ayúdanos a encontrar dónde hace falta verde</h2>
+        <p>Cuéntanos qué zonas necesitan atención o súmate como voluntario. ¡Cada persona puede aportar algo!</p>
+      </div>
+
+      <div class="forms-grid">
+        <section class="form-card" id="reporta">
+          <h3>📍 Reporta un lugar</h3>
+          <p>¿Conoces un parque, terreno o espacio comunitario donde podrían plantarse árboles?</p>
+          <form id="reportForm">
+            <label for="zona">Colonia o comunidad</label>
+            <input id="zona" name="zona" maxlength="70" placeholder="Ej. Centro, San Miguel" required>
+            <label for="ciudad">Ciudad o municipio</label>
+            <input id="ciudad" name="ciudad" maxlength="70" placeholder="Escribe tu ciudad" required>
+            <label for="tipoZona">¿Qué tipo de lugar es?</label>
+            <select id="tipoZona" name="tipoZona" required>
+              <option value="">Selecciona una opción</option>
+              <option>Parque o área verde</option>
+              <option>Escuela</option>
+              <option>Camellón o banqueta amplia</option>
+              <option>Terreno comunitario</option>
+              <option>Otro espacio público</option>
+            </select>
+            <label for="detalle">¿Por qué necesita árboles?</label>
+            <textarea id="detalle" name="detalle" maxlength="350" placeholder="Describe brevemente el lugar (sin poner direcciones exactas)." required></textarea>
+            <span class="hint">Por seguridad, no escribas domicilios exactos ni datos personales.</span>
+            <button class="btn" type="submit">Enviar reporte 🌿</button>
+            <p class="status" id="reportStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="form-card" id="voluntariado">
+          <h3>🙋 Súmate como voluntario</h3>
+          <p>Registra tu interés para formar parte de futuras actividades de BosqueVivo.</p>
+          <form id="volunteerForm">
+            <label for="nombre">¿Cómo te llamas?</label>
+            <input id="nombre" name="nombre" maxlength="50" autocomplete="given-name" placeholder="Tu nombre o apodo" required>
+            <label for="comunidad">¿De qué comunidad participas?</label>
+            <input id="comunidad" name="comunidad" maxlength="70" placeholder="Colonia o municipio" required>
+            <label for="ayuda">¿Cómo te gustaría ayudar?</label>
+            <select id="ayuda" name="ayuda" required>
+              <option value="">Selecciona una opción</option>
+              <option>Plantar árboles</option>
+              <option>Regar y cuidar árboles</option>
+              <option>Organizar jornadas</option>
+              <option>Difundir actividades</option>
+            </select>
+            <label for="disponibilidad">¿Cuándo podrías participar?</label>
+            <select id="disponibilidad" name="disponibilidad" required>
+              <option value="">Selecciona una opción</option>
+              <option>Fines de semana</option>
+              <option>Entre semana</option>
+              <option>Depende de la actividad</option>
+            </select>
+            <button class="btn" type="submit">Quiero ser voluntario 💚</button>
+            <p class="status" id="volunteerStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+
+      <div class="raffle">
+        <h3>🎟️ Sorteo comunitario de lugares</h3>
+        <p>Cuando recibamos <strong>5 reportes o más</strong>, los lugares reportados podrán participar en un sorteo de demostración para elegir uno y darle prioridad a una revisión comunitaria.</p>
+        <p class="raffle-count" id="reportCount">Reportes recibidos en esta sesión: 0</p>
+        <button class="btn" id="drawButton" type="button" disabled>Realizar sorteo</button>
+        <div class="winner" id="winner" role="status" aria-live="polite">El sorteo se habilitará al llegar a 5 reportes.</div>
+      </div>
+    </section>
+
+    <section class="dream">
+      <div class="container">
+        <span class="kicker" style="color:#d5f0d8">Nuestro sueño grande</span>
+        <h2>Que nadie tenga que reforestar en solitario.</h2>
+        <p>Queremos que BosqueVivo llegue a muchas comunidades y ayude a que más personas se conozcan, planten árboles y cuiden los espacios verdes para las próximas generaciones.</p>
+        <a class="btn btn-gold" href="#voluntariado">¡Crezcamos juntos!</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="notice">
+    <strong>Nota de esta versión:</strong> los formularios y el sorteo funcionan como demostración dentro de esta página. Los datos no se envían ni se guardan en un servidor; al recargar la página, se reinicia la demostración. Para recibir reportes reales se necesita conectar una base de datos y publicar un aviso de privacidad.
+  </div>
+
+  <footer>
+    <p><strong>🌳 BosqueVivo</strong> — Juntos sembramos vida para el futuro.</p>
+    <p>Una comunidad que encuentra, conecta y reforesta.</p>
+  </footer>
+
+  <script>
+    // Menú adaptable para celulares
+    const menuButton = document.getElementById("menuButton");
+    const nav = document.getElementById("nav");
+
+    menuButton.addEventListener("click", () => {
+      const abierto = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(abierto));
+      menuButton.textContent = abierto ? "✕" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(enlace => {
+      enlace.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    // Formularios de demostración: los datos viven solo durante esta sesión.
+    const reportes = [];
+    const reportForm = document.getElementById("reportForm");
+    const reportCount = document.getElementById("reportCount");
+    const drawButton = document.getElementById("drawButton");
+    const winner = document.getElementById("winner");
+
+    reportForm.addEventListener("submit", evento => {
+      evento.preventDefault();
+
+      const zona = document.getElementById("zona").value.trim();
+      const ciudad = document.getElementById("ciudad").value.trim();
+      const tipo = document.getElementById("tipoZona").value;
+      const detalle = document.getElementById("detalle").value.trim();
+
+      if (!zona || !ciudad || !tipo || !detalle) return;
+
+      reportes.push({ zona, ciudad, tipo });
+      reportCount.textContent = `Reportes recibidos en esta sesión: ${reportes.length}`;
+      document.getElementById("reportStatus").textContent =
+        "¡Gracias! El lugar fue agregado a la lista de esta demostración. 🌱";
+
+      reportForm.reset();
+
+      if (reportes.length >= 5) {
+        drawButton.disabled = false;
+        winner.textContent = "¡Ya hay 5 reportes! Puedes realizar el sorteo de demostración.";
+      }
+    });
+
+    drawButton.addEventListener("click", () => {
+      if (reportes.length < 5) return;
+
+      const indice = Math.floor(Math.random() * reportes.length);
+      const elegido = reportes[indice];
+
+      winner.textContent =
+        `🌳 Lugar seleccionado: ${elegido.zona}, ${elegido.ciudad} (${elegido.tipo}). ` +
+        "El siguiente paso sería revisar con la comunidad si es adecuado para reforestar.";
+    });
+
+    const volunteerForm = document.getElementById("volunteerForm");
+
+    volunteerForm.addEventListener("submit", evento => {
+      evento.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const comunidad = document.getElementById("comunidad").value.trim();
+      const ayuda = document.getElementById("ayuda").value;
+
+      if (!nombre || !comunidad || !ayuda) return;
+
+      document.getElementById("volunteerStatus").textContent =
+        `¡Gracias, ${nombre}! Tu interés en ${ayuda.toLowerCase()} ayuda a que BosqueVivo crezca. 💚`;
+
+      volunteerForm.reset();
+    });
+  </script>
+</body>
+</html>

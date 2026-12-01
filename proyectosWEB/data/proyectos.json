@@ -1,6 +1,6 @@
 [
   {
-    "id": "proyecto-01",
+    "id": "EJEMPLO",
     "titulo": "Simulación y registro de movimiento",
     "estudiantes": "Equipo 1 - Preparatoria",
     "categoria": "microbit",
@@ -186,6 +186,17 @@
     "url_drive": ""
   },
 
+  {
+    "id": "proyecto 7-A",
+    "titulo": "Coach de IA",
+    "estudiantes": "Karen",
+    "equipo": "Equipo 1 - Preparatoria 3b",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3b",
+    "descripcion": "coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
+    "url_local": "/proyectoWEB_3B/index_7.html",
+    "url_drive": "https://drive.google.com/file/d/1T3h92eSCgvlCDlCQ-ia19PFTmuLvL8cr/view?usp=drive_link"
+  },
 
   {
     "id": "proyecto-9-A",
