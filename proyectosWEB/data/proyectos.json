@@ -193,7 +193,7 @@
     "equipo": "Equipo 1 - Preparatoria 3b",
     "categoria": "PROYECTOS",
     "etiquetaCategoria": "PROYECTOS / 3b",
-    "descripcion": "coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
+    "descripcion": "Coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
     "url_local": "/proyectoWEB_3B/index_7.html",
     "url_drive": "https://drive.google.com/file/d/1T3h92eSCgvlCDlCQ-ia19PFTmuLvL8cr/view?usp=drive_link"
   },
@@ -218,7 +218,45 @@
     "descripcion": "Ayuda hacia los trabajadores con salarios bajos para que puedan tener un sueldo mucho mejor y justo.",
     "url_local": "",
     "url_drive": ""
+  },
+
+  {
+    "id": "proyecto-20-B",
+    "titulo": "Coach de IA 3B",
+    "estudiantes": "Lionel",
+    "equipo": "Equipo 1 - Preparatoria 3B",
+    "categoria": "PROYECTO",
+    "etiquetaCategoria": "PROYECTO  / 3B",
+    "descripcion": "El coach de IA te ayuda y guia para aprender y desarollar respuestas mas propias.",
+    "url_local": "/proyectoWEB_3B/index20.html",
+    "url_drive": ""
+  },
+
+  {
+    "id": "proyecto 6-A",
+    "titulo": "Coach de IA",
+    "estudiantes": "Mateo N",
+    "equipo": "Equipo 1 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
+    "url_local": "/proyectoWEB_3A/index_6.html",
+    "url_drive": ""
+  },
+
+  {
+    "id": "proyecto-5-B",
+    "titulo": "BosqueVivo",
+    "estudiantes": "Amelie",
+    "equipo": "Equipo 3 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "BosqueVivo es un proyecto tecnológico que busca promover la reforestación y crear una comunidad de personas comprometidas con el cuidado del medio ambiente. A través de nuestra página web, los usuarios pueden reportar lugares que necesitan árboles, registrarse como voluntarios para participar en jornadas de plantación y conectarse con otras personas que comparten el mismo interés. También buscamos incentivar la participación mediante dinámicas y sorteos. Nuestro objetivo es transformar espacios sin árboles en lugares llenos de vida, fomentando la colaboración y la conciencia ambiental.",
+    "url_local": "/proyectoWEB_3B/index_5.html",
+    "url_drive": "https://drive.google.com/file/d/1GxcW0HXVnm8HvwMluLJUmWRfN3qAKcMP/view?usp=drive_link"
   }
+
+
 
 
 
