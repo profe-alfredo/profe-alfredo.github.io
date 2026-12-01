@@ -302,6 +302,30 @@
     "descripcion": "Evidencia y datos iniciales publicados desde la unidad compartida.",
     "url_local": "/proyectoWEB_3B/index_02.html",
     "url_drive": "https://docs.google.com/document/d/1fCSGwvoNlqUIcHlDNcnqauyiQdR-ugKWJBG7pfMhdrM/edit?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-19-B",
+    "titulo": "Amigo de viaje",
+    "estudiantes": "Rodrigo",
+    "estudiantes": "Equipo 2 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Una guia personalizada para jugadores que busca informacion para ayudarte en los juegos sin que pierdas mucho tiempo en wikis, entendiendo que hacer y como de una forma rapida y sencilla.",
+    "url_local": "/proyectoWEB_3B/index_19.html",
+    "url_drive": "https://drive.google.com/file/d/1XGJ9D79ovAEKP_GmsOynF51tPaCICxPx/view?usp=drive_link"
+  },
+
+   {
+    "id": "proyecto-17-B",
+    "titulo": "Amigo de viaje",
+    "estudiantes": "Regina",
+    "equipo": "Equipo 2 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Una guía personalizada para jugadores que busca información para ayudarte en los juegos sin que pierdan mucho tiempo en wikis, entendiendo que hacer y cómo de una forma rápida y sencilla.",
+    "url_local": "/proyectoWEB_3B/index_17.html",
+    "url_drive": "https://drive.google.com/file/d/1hx4DL2XK-nOXhqKzWkhjEyKp-DuFbFX8/view?usp=drive_link"
   }
 
 
