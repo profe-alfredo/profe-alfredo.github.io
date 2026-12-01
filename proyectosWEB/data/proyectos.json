@@ -240,7 +240,7 @@
     "categoria": "PROYECTOS",
     "etiquetaCategoria": "PROYECTOS / 3B",
     "descripcion": "Coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
-    "url_local": "/proyectoWEB_3A/index_6.html",
+    "url_local": "/proyectoWEB_3B/index_6.html",
     "url_drive": ""
   },
 
@@ -254,6 +254,18 @@
     "descripcion": "BosqueVivo es un proyecto tecnológico que busca promover la reforestación y crear una comunidad de personas comprometidas con el cuidado del medio ambiente. A través de nuestra página web, los usuarios pueden reportar lugares que necesitan árboles, registrarse como voluntarios para participar en jornadas de plantación y conectarse con otras personas que comparten el mismo interés. También buscamos incentivar la participación mediante dinámicas y sorteos. Nuestro objetivo es transformar espacios sin árboles en lugares llenos de vida, fomentando la colaboración y la conciencia ambiental.",
     "url_local": "/proyectoWEB_3B/index_5.html",
     "url_drive": "https://drive.google.com/file/d/1GxcW0HXVnm8HvwMluLJUmWRfN3qAKcMP/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-9-A",
+    "titulo": "BosqueVivo",
+    "estudiantes": "Diego",
+    "equipo": "Equipo 3 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Una manera divertida y amigable de reforestar y ayudar al planeta.",
+    "url_local": "/proyectoWEB_3B/index_9.html",
+    "url_drive": "https://drive.google.com/file/d/1-hI76Jpbcwl8TWOn2CWFPYRxXTUtzzJ4/view?usp=drive_link"
   }
 
 
