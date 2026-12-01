@@ -186,17 +186,7 @@
     "url_drive": ""
   },
 
-  {
-    "id": "proyecto 7-A",
-    "titulo": "Coach de IA",
-    "estudiantes": "Karen",
-    "equipo": "Equipo 1 - Preparatoria 3b",
-    "categoria": "PROYECTOS",
-    "etiquetaCategoria": "PROYECTOS / 3b",
-    "descripcion": "Coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
-    "url_local": "/proyectoWEB_3B/index_7.html",
-    "url_drive": "https://drive.google.com/file/d/1T3h92eSCgvlCDlCQ-ia19PFTmuLvL8cr/view?usp=drive_link"
-  },
+  
 
   {
     "id": "proyecto-9-A",
@@ -221,18 +211,6 @@
   },
 
   {
-    "id": "proyecto-20-B",
-    "titulo": "Coach de IA 3B",
-    "estudiantes": "Lionel",
-    "equipo": "Equipo 1 - Preparatoria 3B",
-    "categoria": "PROYECTO",
-    "etiquetaCategoria": "PROYECTO  / 3B",
-    "descripcion": "El coach de IA te ayuda y guia para aprender y desarollar respuestas mas propias.",
-    "url_local": "/proyectoWEB_3B/index20.html",
-    "url_drive": ""
-  },
-
-  {
     "id": "proyecto 6-A",
     "titulo": "Coach de IA",
     "estudiantes": "Mateo N",
@@ -241,6 +219,30 @@
     "etiquetaCategoria": "PROYECTOS / 3B",
     "descripcion": "Coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
     "url_local": "/proyectoWEB_3B/index_6.html",
+    "url_drive": ""
+  },
+
+  {
+    "id": "proyecto 7-A",
+    "titulo": "Coach de IA",
+    "estudiantes": "Karen",
+    "equipo": "Equipo 1 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
+    "url_local": "/proyectoWEB_3B/index_7.html",
+    "url_drive": "https://drive.google.com/file/d/1T3h92eSCgvlCDlCQ-ia19PFTmuLvL8cr/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-20-B",
+    "titulo": "Coach de IA 3B",
+    "estudiantes": "Lionel",
+    "equipo": "Equipo 1 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTO  / 3B",
+    "descripcion": "El coach de IA te ayuda y guia para aprender y desarollar respuestas mas propias.",
+    "url_local": "/proyectoWEB_3B/index20.html",
     "url_drive": ""
   },
 
@@ -305,10 +307,22 @@
   },
 
   {
+    "id": "proyecto-16-B",
+    "titulo": "SaludYa",
+    "estudiantes": "Sara",
+    "equipo": "Equipo 5 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Que las personas puedan agendar sus citas conforme a su horario y puedan atenderlos con rapidez.",
+    "url_local": "/proyectoWEB_3B/index_16.html",
+    "url_drive": "https://drive.google.com/file/d/1JrVTkoUlKqz_XDPsrH8sS3IrJvtUs0wf/view?usp=drive_link"
+  },
+
+  {
     "id": "proyecto-19-B",
     "titulo": "Amigo de viaje",
     "estudiantes": "Rodrigo",
-    "estudiantes": "Equipo 2 - Preparatoria 3B",
+    "equipo": "Equipo 2 - Preparatoria 3B",
     "categoria": "PROYECTOS",
     "etiquetaCategoria": "PROYECTOS / 3B",
     "descripcion": "Una guia personalizada para jugadores que busca informacion para ayudarte en los juegos sin que pierdas mucho tiempo en wikis, entendiendo que hacer y como de una forma rapida y sencilla.",
@@ -350,6 +364,18 @@
     "descripcion": "Ayuda hacia los trabajadores con salarios bajos para que puedan tener un sueldo mucho mejor y justo.",
     "url_local": "/proyectoWEB_3B/index_10.html",
     "url_drive": "https://drive.google.com/file/d/1OI7RT3f9FDI3k7_FYGhqS8Gx_4MmPeyz/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-11-B",
+    "titulo": "Equisueldo",
+    "estudiantes": "Sebastián",
+    "equipo": "Equipo 4 - Preparatoria 3B",
+    "categoria": "Proyectos",
+    "etiquetaCategoria": "Proyectos / 3B",
+    "descripcion": "Ayuda hacia los trabajadores con salsarios bajos para que puedan tener un sueldo mucho mejor y justo",
+    "url_local": "/proyectoWEB_3B/index_11.html",
+    "url_drive": "https://drive.google.com/file/d/1RgYFsHfQLF0n23WY11CVjD7Qz4J8n039/view?usp=drive_link"
   }
 
 
