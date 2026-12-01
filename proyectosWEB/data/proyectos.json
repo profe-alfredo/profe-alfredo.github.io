@@ -1,0 +1,216 @@
+[
+  {
+    "id": "proyecto-01",
+    "titulo": "Simulación y registro de movimiento",
+    "estudiantes": "Equipo 1 - Preparatoria",
+    "categoria": "microbit",
+    "etiquetaCategoria": "micro:bit / Física",
+    "descripcion": "Evidencia y datos iniciales publicados desde la unidad compartida.",
+    "url_local": "",
+    "url_drive": ""
+  },
+
+  {
+    "id": "proyecto-01",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 1 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_1.html",
+    "url_drive": "https://drive.google.com/file/d/1eciq8Qz60ebEjU23xQ1qBZT4zXOUYSPy/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-02",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 2 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_2.html",
+    "url_drive": "https://drive.google.com/file/d/1cRG5NyO_UegS47qsNW5M0khAwLMA-9Iz/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-04",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 3 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_4.html",
+    "url_drive": "https://drive.google.com/file/d/1sHvK7feoPyJRDgz6_Qb1X5s1FmxNdB4K/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-06",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 4 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_6.html",
+    "url_drive": "https://drive.google.com/file/d/1vUp5dWjPL-ImWSQOFAK1jBixhGsUgx2y/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-07",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 5 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_7.html",
+    "url_drive": "https://drive.google.com/file/d/1XO2KC81ybh1j9qNoGFLQVewgnOo8v2tv/view?usp=drive_link"
+  },
+
+  {
+    "id": "proyecto-08",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 6 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_8.html",
+    "url_drive": "https://drive.google.com/file/d/16N1yAxJlH4TA2dioz2l5ZaFs_wueKoCz/view?usp=drive_link"
+  },
+
+   {
+    "id": "proyecto-14",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 7 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_14.html",
+    "url_drive": ""
+  },
+
+   {
+    "id": "proyecto-15",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 8 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_15.html",
+    "url_drive": ""
+  },
+
+   {
+    "id": "proyecto-16",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 9 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_16.html",
+    "url_drive": ""
+  },
+
+   {
+    "id": "proyecto-17",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 10 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_17.html",
+    "url_drive": ""
+  },
+
+   {
+    "id": "proyecto-18",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 11 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_18.html",
+    "url_drive": ""
+  },
+
+   {
+    "id": "proyecto-19",
+    "titulo": "Página WEB Proyecto",
+    "estudiantes": "Estudiante 12 - Preparatoria",
+    "categoria": "HTML WEB",
+    "etiquetaCategoria": "HTML WEB / Proyecto",
+    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "url_local": "/proyectoWEB_3A/index_19.html",
+    "url_drive": ""
+  },
+
+    {
+    "id": "proyecto-2-B",
+    "titulo": "Salud Ya",
+    "estudiantes": "Equipo 5 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Evidencia y datos iniciales publicados desde la unidad compartida.",
+    "url_local": "",
+    "url_drive": ""
+  },
+
+    {
+    "id": "proyecto-4-B",
+    "titulo": "BosqueVivo",
+    "estudiantes": "Equipo 3 - Preparatoria",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "BosqueVivo es un proyecto tecnologico que buscar promover la reforestación y crear una comunidad de personas compartidas por el cuidado del medio ambiente. Atraves de nuestra pagina web, los usuarios pueden reportar lugares que necesitan arboles, registrarse como voluntarios para participar en jornadas de planteacion y conectarse con personas que comparten el mismo interes. Tambien buscamos incertivar la participacion mediante dinamicas y sorteos.",
+    "url_local": "",
+    "url_drive": ""
+  },
+
+  {
+    "id": "proyecto-5-B",
+    "titulo": "BosqueVivo",
+    "estudiantes": "Equipo 3 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "BosqueVivo es un proyecto tecnológico que busca promover la reforestación y crear una comunidad de personas comprometidas con el cuidado del medio ambiente. A través de nuestra página web, los usuarios pueden reportar lugares que necesitan árboles, registrarse como voluntarios para participar en jornadas de plantación y conectarse con otras personas que comparten el mismo interés. También buscamos incentivar la participación mediante dinámicas y sorteos. Nuestro objetivo es transformar espacios sin árboles en lugares llenos de vida, fomentando la colaboración y la conciencia ambiental.",
+    "url_local": "",
+    "url_drive": ""
+  },
+
+    {
+    "id": "proyecto 6-A",
+    "titulo": "coach de IA",
+    "estudiantes": "Equipo 1 - Preparatoria 3b",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3b",
+    "descripcion": "Coach de IA gratuito enfocado en el gimnasio y bienestar de la salud.",
+    "url_local": "",
+    "url_drive": ""
+  },
+
+
+  {
+    "id": "proyecto-9-A",
+    "titulo": "BosqueVivo",
+    "estudiantes": "Equipo 3 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Una manera divertida y amigable de reforestar y ayudar al planeta.",
+    "url_local": "",
+    "url_drive": ""
+  },
+
+  {
+    "id": "proyecto-10-B",
+    "titulo": "Equisueldo",
+    "estudiantes": "Equipo 4 - Preparatoria 3B",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3B",
+    "descripcion": "Ayuda hacia los trabajadores con salarios bajos para que puedan tener un sueldo mucho mejor y justo.",
+    "url_local": "",
+    "url_drive": ""
+  }
+
+
+
+
+
+]

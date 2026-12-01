@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería de Proyectos de Estudiantes</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="galeria-header">
+    <a href="../index.html" class="volver-link">← Volver al inicio</a>
+    <h1>Galería de Proyectos de Estudiantes</h1>
+    <h2 class="subtitle">Proyectos de Diseño Web, Cultura Digital y micro:bit</h2>
+
+    <div class="proyectos-filtros" role="group" aria-label="Filtrar proyectos">
+      <button type="button" class="filtro-btn activo" data-filtro="todos">Todos</button>
+      <button type="button" class="filtro-btn" data-filtro="web-ia">Primera web con IA</button>
+      <button type="button" class="filtro-btn" data-filtro="microbit">micro:bit</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="lista-proyectos" class="project-container" aria-live="polite"></div>
+  </main>
+
+  <script src="js/proyectos.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  margin: 0;
+  padding: 24px 20px 48px;
+}
+
+.galeria-header {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.volver-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #007BFF;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.volver-link:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #333;
+}
+
+h2.subtitle {
+  color: #555;
+  font-weight: normal;
+  font-size: 1.15rem;
+  margin: 0 0 22px;
+}
+
+.proyectos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filtro-btn {
+  padding: 8px 16px;
+  border: 1px solid #cbd5e1;
+  background-color: #fff;
+  color: #333;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filtro-btn:hover {
+  border-color: #007BFF;
+  color: #007BFF;
+}
+
+.filtro-btn.activo {
+  background-color: #007BFF;
+  color: #fff;
+  border-color: #007BFF;
+}
+
+.project-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.project-card {
+  background-color: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+.badge-origen {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #e9f2ff;
+  color: #0056b3;
+  margin-bottom: 8px;
+}
+
+.project-card h3 {
+  font-size: 1.2em;
+  color: #007BFF;
+  margin: 4px 0 6px;
+}
+
+.meta-alumnos {
+  font-size: 0.85em;
+  color: #666;
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+
+.project-card p.descripcion {
+  font-size: 0.9em;
+  color: #555;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.acciones-proyecto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-principal {
+  text-decoration: none;
+  color: #fff;
+  background-color: #007BFF;
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.btn-principal:hover {
+  background-color: #0056b3;
+}
+
+.btn-secundario {
+  text-decoration: none;
+  color: #007BFF;
+  border: 1px solid #007BFF;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  display: inline-block;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secundario:hover {
+  background-color: #e9f2ff;
+}
+
+.enlace-pendiente {
+  font-size: 0.85em;
+  color: #777;
+  font-style: italic;
+}
