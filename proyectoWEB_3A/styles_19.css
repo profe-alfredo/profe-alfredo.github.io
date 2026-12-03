@@ -1,0 +1,79 @@
+/* ESTILOS GENERALES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f0;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* ENCABEZADOS */
+h1 {
+    background-color: #126b36;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+h2, h3 {
+    color: #126b36;
+    margin-bottom: 12px;
+}
+
+/* SECCIONES */
+section {
+    background-color: white;
+    margin: 20px auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+/* PÁRRAFOS */
+p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+/* LISTAS */
+ul, ol {
+    margin-left: 25px;
+    padding: 10px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* IMÁGENES */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* TÁCTICAS */
+.tactica {
+    background-color: #e5f5e9;
+    border-left: 5px solid #126b36;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
