@@ -169,6 +169,20 @@
   },
 
    {
+    "id": "proyecto-21-A",
+    "titulo": "DURANGO",
+    "estudiantes": "Fernando",
+    "equipo": "EQUIPO1/PREPARATORIA3A",
+    "categoria": "proyectos web",
+    "etiquetaCategoria": "HTML / proyecto web",
+    "descripcion": "Arreglar campos de futbol dañados mediante una app en la que la gente reporte estos campos.",
+    "url_local": "proyectoWEB_3A/index_21.html",
+    "url_drive": "https://drive.google.com/file/d/1R99_7a8flv5kxaZyQrhP8XyZSuGbZ9co/view?usp=drive_link"
+  },
+ 
+
+
+   {
     "id": "proyecto-19",
     "titulo": "Página WEB Proyecto",
     "estudiantes": "Estudiante 12 - Preparatoria",
