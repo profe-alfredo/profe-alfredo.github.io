@@ -47,34 +47,38 @@
   },
 
   {
-    "id": "proyecto-06",
-    "titulo": "Página WEB Proyecto",
-    "estudiantes": "Estudiante 4 - Preparatoria",
-    "categoria": "HTML WEB",
-    "etiquetaCategoria": "HTML WEB / Proyecto",
-    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "id": "proyecto-06-A",
+    "titulo": "Lienzo",
+    "estudiante": "Hadasha C.",
+    "equipo": "Equipo 3",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3A",
+    "descripcion": "Actualmente, las redes sociales están llenas de todo tipo de personas, desde niños hasta mayores. Lienzo busca ser una comunidad en dónde los teens sientan la seguridad de que están rodeados por más teens. En aplicaciones como Instagram, TikTok y X, no hay una regulación estricta para evitar situaciones de toxicidad, hate y discursos de violencia, por lo que en Lienzo buscamos crear una comunidad en dónde el respeto sea la base y la norma total para construir así la primera red social en el mundo creada por y para adolescentes.",
     "url_local": "/proyectoWEB_3A/index_6.html",
     "url_drive": "https://drive.google.com/file/d/1vUp5dWjPL-ImWSQOFAK1jBixhGsUgx2y/view?usp=drive_link"
   },
 
+
   {
-    "id": "proyecto-07",
-    "titulo": "Página WEB Proyecto",
-    "estudiantes": "Estudiante 5 - Preparatoria",
-    "categoria": "HTML WEB",
-    "etiquetaCategoria": "HTML WEB / Proyecto",
-    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "id": "proyecto-07-A",
+    "titulo": "Lienzo",
+    "estudiantes": "Fabiola",
+    "Equipo": "Equipo 3",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3A",
+    "descripcion": "Es una red social que busca crear un espacio seguro para la comunidad adolecente.",
     "url_local": "/proyectoWEB_3A/index_7.html",
     "url_drive": "https://drive.google.com/file/d/1XO2KC81ybh1j9qNoGFLQVewgnOo8v2tv/view?usp=drive_link"
   },
 
   {
-    "id": "proyecto-08",
-    "titulo": "Página WEB Proyecto",
-    "estudiantes": "Estudiante 6 - Preparatoria",
-    "categoria": "HTML WEB",
-    "etiquetaCategoria": "HTML WEB / Proyecto",
-    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "id": "proyecto-08-A",
+    "titulo": "Lienzo",
+    "estudiantes": "Danna",
+    "equipo":"Equipo 3",
+    "categoria": "proyectos web",
+    "etiquetaCategoria": "HTML / proyecto web",
+    "descripcion": "Evidencia y datos iniciales publicados desde la unidad compartida.",
     "url_local": "/proyectoWEB_3A/index_8.html",
     "url_drive": "https://drive.google.com/file/d/16N1yAxJlH4TA2dioz2l5ZaFs_wueKoCz/view?usp=drive_link"
   },
@@ -91,14 +95,15 @@
   },
 
    {
-    "id": "proyecto-15",
-    "titulo": "Página WEB Proyecto",
-    "estudiantes": "Estudiante 8 - Preparatoria",
-    "categoria": "HTML WEB",
-    "etiquetaCategoria": "HTML WEB / Proyecto",
-    "descripcion": "Primer diseño de página web para proyecto comunitario",
-    "url_local": "/proyectoWEB_3A/index_15.html",
-    "url_drive": ""
+    "id": "proyecto-15-A",
+    "titulo": "OYDM",
+    "estudiantes": "Romina",
+    "equipo": "Equipo 5 / Preparatoria3A",
+    "categoria": "Proyectos web",
+    "etiquetaCategoria": "html / Proyecto web",
+    "descripcion": "Buscar oportunidades para deportistas y músicos jovenes.",
+    "url_local": "/proyectoWEB_3A/index_15.index",
+    "url_drive": "https://drive.google.com/file/d/1ociJJ7UtyIL4t8UceQ6kNB5O0GRTe9nj/view?usp=drive_link"
   },
 
    {
