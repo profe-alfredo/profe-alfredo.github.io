@@ -156,6 +156,18 @@
     "url_drive": ""
   },
 
+  {
+    "id": "proyecto-19-A",
+    "titulo": "DURANGO",
+    "estudiantes": "Santiago",
+    "equipo": "EQUIPO1 - PREPARATORIA 3A",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "HTML / proyecto web",
+    "descripcion": "Arreglar campos de futbol dañados mediante una app en la que la gente reporte estos campos.",
+    "url_local": "/proyectoWEB_3A/index_19.html",
+    "url_drive": ""
+  },
+
    {
     "id": "proyecto-19",
     "titulo": "Página WEB Proyecto",
