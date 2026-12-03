@@ -132,24 +132,26 @@
   },
 
 
-   {
-    "id": "proyecto-17",
-    "titulo": "Página WEB Proyecto",
-    "estudiantes": "Estudiante 10 - Preparatoria",
-    "categoria": "HTML WEB",
-    "etiquetaCategoria": "HTML WEB / Proyecto",
-    "descripcion": "Primer diseño de página web para proyecto comunitario",
+  {
+    "id": "proyecto-17-A",
+    "titulo": "Dream big",
+    "estudiantes": "Camila",
+    "equipo": "Equipo 5/Preparatoria3A",
+    "categoria": "PROYECTOS",
+    "etiquetaCategoria": "PROYECTOS / 3A",
+    "descripcion": "Jóvenes triunfan en su carrera y consiguen oportunidades reales en la industria",
     "url_local": "/proyectoWEB_3A/index_17.html",
-    "url_drive": ""
+    "url_drive": "https://drive.google.com/file/d/1GJc-zhcMKXiVJqZw70nsfO-ctx9z5WP4/view?usp=drive_link"
   },
 
    {
-    "id": "proyecto-18",
-    "titulo": "Página WEB Proyecto",
-    "estudiantes": "Estudiante 11 - Preparatoria",
-    "categoria": "HTML WEB",
-    "etiquetaCategoria": "HTML WEB / Proyecto",
-    "descripcion": "Primer diseño de página web para proyecto comunitario",
+    "id": "proyecto-18-A",
+    "titulo": "DURANGO",
+    "estudiantes": "Andrés",
+    "equipo": "EQUIPO1 - PREPARATORIA 3A",
+    "categoria": "proyectos web",
+    "etiquetaCategoria": "HTML / proyecto web",
+    "descripcion": "Arreglar campos de futbol dañados mediante una app en la que la gente reporte estos campos.",
     "url_local": "/proyectoWEB_3A/index_18.html",
     "url_drive": ""
   },
