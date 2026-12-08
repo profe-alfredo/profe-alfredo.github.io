@@ -1,0 +1,315 @@
+[
+  {
+    "id": "n1_arbol",
+    "nivel": 1,
+    "bloque": "Estructura del sistema",
+    "tema": "Árbol jerárquico: raíz, carpetas, archivos y ruta",
+    "tipo": "opcion",
+    "pregunta": "Observa este esquema de organización de archivos. ¿Cómo estructura el sistema operativo la información y qué elemento indica el camino exacto para localizar `cliente #3`?",
+    "esquema": "LISTA DE CLIENTES\n├── cliente #1\n├── cliente #2\n├── cliente #3\n├── cliente #4\n└── cliente #5",
+    "opciones": [
+      {
+        "texto": "De forma jerárquica como un árbol (raíz, carpetas/directorios y archivos), y el camino exacto es la **ruta**.",
+        "correcta": true
+      },
+      {
+        "texto": "De forma lineal en una sola fila sin subniveles, y el camino exacto es la **extensión**.",
+        "correcta": false
+      },
+      {
+        "texto": "En una tabla aleatoria donde solo la **dirección IP** indica en qué carpeta está el archivo.",
+        "correcta": false
+      }
+    ],
+    "pista": "Piensa en un árbol: empieza en una **raíz**, se ramifica en carpetas (directorios) que agrupan archivos, y hay un concepto específico que señala dónde encontrar cada archivo.",
+    "explicacion": "Correcto. El sistema operativo usa una estructura **jerárquica en árbol**: inicia en la raíz (como `C:` o `/`), agrupa con carpetas o directorios, guarda datos en archivos y utiliza la **ruta** para indicar su ubicación exacta."
+  },
+  {
+    "id": "n1_windows",
+    "nivel": 1,
+    "bloque": "Estructura del sistema",
+    "tema": "Ordenamiento común en Windows",
+    "tipo": "opcion",
+    "pregunta": "Cuando abres una carpeta nueva en Windows con varios elementos mezclados, ¿cuál es el orden común por defecto?",
+    "opciones": [
+      {
+        "texto": "Primero los archivos más pesados y hasta el final las carpetas.",
+        "correcta": false
+      },
+      {
+        "texto": "Orden ascendente (de la A a la Z), mostrando **primero las carpetas** y después los **archivos**.",
+        "correcta": true
+      },
+      {
+        "texto": "Orden descendente (de la Z a la A), mezclando carpetas y archivos según su extensión.",
+        "correcta": false
+      }
+    ],
+    "pista": "Recuerda el Explorador de archivos de Windows: agrupa los contenedores arriba y sigue el abecedario desde el principio.",
+    "explicacion": "Exacto. Windows organiza por defecto en **orden ascendente (A–Z)**, colocando primero todas las **carpetas** y enseguida los **archivos**."
+  },
+  {
+    "id": "n1_html_orden",
+    "nivel": 1,
+    "bloque": "Estructura y HTML",
+    "tema": "Lectura secuencial y orden en programación HTML",
+    "tipo": "opcion",
+    "pregunta": "¿Por qué el orden y la ubicación de los archivos afectan directamente a una página programada en HTML?",
+    "opciones": [
+      {
+        "texto": "Porque el navegador lee el HTML de **arriba hacia abajo (secuencialmente)**; un mal orden o ubicación afecta el rendimiento, la apariencia y los scripts, pudiendo romper el sitio.",
+        "correcta": true
+      },
+      {
+        "texto": "Solo afecta si usas Windows; en internet los navegadores adivinan automáticamente dónde está cada archivo.",
+        "correcta": false
+      },
+      {
+        "texto": "No afecta el funcionamiento, únicamente cambia el color del texto en el editor de código.",
+        "correcta": false
+      }
+    ],
+    "pista": "¿En qué dirección lee e interpreta un navegador el código HTML? Piensa en qué pasa si un script o estilo se carga donde no corresponde.",
+    "explicacion": "Muy bien. Los navegadores procesan HTML **de arriba hacia abajo de forma secuencial**. Por eso, el orden y la ubicación impactan el rendimiento, la apariencia visual y la ejecución de scripts."
+  },
+  {
+    "id": "n1_extensiones_funcion",
+    "nivel": 1,
+    "bloque": "Extensiones de archivo",
+    "tema": "Función de las extensiones en el sistema operativo",
+    "tipo": "opcion",
+    "pregunta": "¿Cuál es la función principal de las extensiones de archivo (como `.pdf`, `.jpg` o `.exe`)?",
+    "opciones": [
+      {
+        "texto": "Aumentar la velocidad del internet al subir documentos a la nube.",
+        "correcta": false
+      },
+      {
+        "texto": "Indicar al sistema operativo y a los programas **qué tipo de datos** contiene el archivo y **con qué aplicación abrirlo**.",
+        "correcta": true
+      },
+      {
+        "texto": "Proteger el archivo con una contraseña automática para que nadie pueda borrarlo.",
+        "correcta": false
+      }
+    ],
+    "pista": "Cuando haces doble clic en un `.jpg` se abre un visor de fotos, y en un `.pdf` un lector de documentos. ¿Cómo supo tu computadora qué programa usar?",
+    "explicacion": "Exacto. Las extensiones indican el tipo de información del archivo y el programa adecuado para abrirlo; además ayudan a organizar, identificar y filtrar archivos de forma rápida y segura."
+  },
+  {
+    "id": "n1_cinco_extensiones",
+    "nivel": 1,
+    "bloque": "Extensiones de archivo",
+    "tema": "Uso práctico de .pdf, .docx, .jpg, .mp4 y .zip",
+    "tipo": "opcion",
+    "pregunta": "Necesitas entregar un paquete con: un documento que **no cambie su formato al imprimirse**, un borrador **editable en Word**, una fotografía ligera, un video y todo agrupado en un solo archivo comprimido. ¿Qué secuencia de extensiones corresponde?",
+    "opciones": [
+      {
+        "texto": "`.pdf`, `.docx`, `.jpg`, `.mp4` y `.zip`",
+        "correcta": true
+      },
+      {
+        "texto": "`.docx`, `.pdf`, `.mp4`, `.jpg` y `.exe`",
+        "correcta": false
+      },
+      {
+        "texto": "`.html`, `.docx`, `.zip`, `.jpg` y `.mp4`",
+        "correcta": false
+      }
+    ],
+    "pista": "Revisa el orden exacto de la pregunta: formato fijo de lectura/impresión → editable en Word → foto comprimida → video → carpeta comprimida.",
+    "explicacion": "Perfecto. `.pdf` mantiene formato fijo, `.docx` es texto editable en Word, `.jpg` comprime fotografías ligeras, `.mp4` guarda video digital con buena calidad y `.zip` agrupa y comprime archivos ahorrando espacio."
+  },
+  {
+    "id": "n1_extensiones_web",
+    "nivel": 1,
+    "bloque": "Extensiones web",
+    "tema": "Roles de .html, .css, .js y .json",
+    "tipo": "opcion",
+    "pregunta": "En un proyecto web profesional, ¿qué extensión se encarga de **almacenar e intercambiar datos estructurados en pares clave-valor** (como las preguntas de este chat) y cuál aporta la **interactividad**?",
+    "opciones": [
+      {
+        "texto": "`.css` guarda los datos clave-valor y `.html` aporta la interactividad.",
+        "correcta": false
+      },
+      {
+        "texto": "`.json` guarda los datos clave-valor y `.js` aporta la interactividad y el dinamismo.",
+        "correcta": true
+      },
+      {
+        "texto": "`.html` guarda los datos clave-valor y `.json` controla colores y tipografías.",
+        "correcta": false
+      }
+    ],
+    "pista": "Recuerda los 4 pilares: `.html` es estructura, `.css` es diseño visual... ¿cuáles dos quedan para lógica/interactividad y para datos ligeros clave-valor?",
+    "explicacion": "Correcto. `.html` define estructura y contenido, `.css` controla el diseño visual, `.js` aporta interactividad/dinamismo y `.json` almacena e intercambia datos ligeros con pares clave-valor."
+  },
+  {
+    "id": "n2_local_nube",
+    "nivel": 2,
+    "bloque": "De lo local a la web",
+    "tema": "Archivos locales vs. archivos en internet (nube)",
+    "tipo": "opcion",
+    "pregunta": "¿Cuál es la diferencia esencial entre los archivos guardados en tu computadora y los archivos disponibles en internet?",
+    "opciones": [
+      {
+        "texto": "Los locales solo pueden ser `.docx` y los de internet solo pueden ser `.html`.",
+        "correcta": false
+      },
+      {
+        "texto": "Los **locales** están en tu disco y se abren sin internet; los de **internet** viven en servidores remotos y requieren conexión para consultarse desde cualquier equipo.",
+        "correcta": true
+      },
+      {
+        "texto": "Los de internet no ocupan espacio físico en ningún disco duro.",
+        "correcta": false
+      }
+    ],
+    "pista": "Piensa en dónde viven físicamente los archivos de la nube y qué necesitas para consultarlos desde otro dispositivo.",
+    "explicacion": "Exacto. Aunque llamamos 'nube' a internet, los archivos sí existen físicamente en **servidores remotos** accesibles mediante conexión desde cualquier equipo, mientras los locales residen en el disco de tu computadora y funcionan sin internet."
+  },
+  {
+    "id": "n2_github",
+    "nivel": 2,
+    "bloque": "De lo local a la web",
+    "tema": "GitHub: control de versiones y colaboración",
+    "tipo": "opcion",
+    "pregunta": "Un compañero dice: 'GitHub es solo una memoria USB en la nube para subir código'. ¿Por qué esa idea es incompleta?",
+    "opciones": [
+      {
+        "texto": "Porque GitHub es una plataforma de **control de versiones y colaboración**: rastrea la evolución del proyecto y permite que varias personas trabajen sin pisarse entre sí.",
+        "correcta": true
+      },
+      {
+        "texto": "Porque GitHub solo guarda imágenes y videos, nunca archivos de texto o código.",
+        "correcta": false
+      },
+      {
+        "texto": "Porque GitHub reemplaza al navegador y no necesita código HTML.",
+        "correcta": false
+      }
+    ],
+    "pista": "Imagina a 4 personas editando el mismo proyecto al mismo tiempo y necesitando ver cambios anteriores. ¿Qué ventaja tiene GitHub frente a una memoria USB?",
+    "explicacion": "Muy bien. GitHub no solo almacena archivos: gestiona el **control de versiones** (historial de evolución) y la **colaboración en equipo** sin sobrescribir ni pisar el trabajo de los demás."
+  },
+  {
+    "id": "n2_publicar_web",
+    "nivel": 2,
+    "bloque": "De lo local a la web",
+    "tema": "Requisitos para publicar un sitio web funcional",
+    "tipo": "opcion",
+    "pregunta": "¿Qué tres elementos hacen falta para que un repositorio pueda verse por cualquier persona en el mundo como un sitio web funcional?",
+    "opciones": [
+      {
+        "texto": "Un archivo `.pdf`, una cuenta de correo y un monitor con pantalla táctil.",
+        "correcta": false
+      },
+      {
+        "texto": "**Código web (`HTML`)**, un **servidor (hosting)** encendido siempre para entregar los archivos y un **dominio (URL)** para que la gente entre.",
+        "correcta": true
+      },
+      {
+        "texto": "Solo una carpeta en Windows ordenada de la A a la Z y un archivo `.zip`.",
+        "correcta": false
+      }
+    ],
+    "pista": "Necesitas: (1) el contenido programado, (2) un lugar encendido 24/7 que sirva esos archivos y (3) una dirección web fácil de escribir.",
+    "explicacion": "Correcto. Todo sitio web público combina **código web (HTML)**, un **servidor o hosting** que entrega los archivos todo el tiempo y un **dominio (dirección URL)** para localizarlo."
+  },
+  {
+    "id": "n2_ip_dominio",
+    "nivel": 2,
+    "bloque": "De lo local a la web",
+    "tema": "Direcciones IP y su relación con los dominios",
+    "tipo": "opcion",
+    "pregunta": "¿Qué es una dirección IP y cómo se relaciona con un dominio como `google.com`?",
+    "opciones": [
+      {
+        "texto": "La IP es el **número único** que identifica a cada dispositivo o servidor en internet; los **dominios traducen** esos números a nombres legibles para encontrar y abrir sitios.",
+        "correcta": true
+      },
+      {
+        "texto": "La IP es el nombre de la carpeta principal en Windows y el dominio es la extensión `.html`.",
+        "correcta": false
+      },
+      {
+        "texto": "El dominio es un número secreto y la IP es la contraseña del servidor.",
+        "correcta": false
+      }
+    ],
+    "pista": "Piensa en la agenda de tu teléfono: detrás de un nombre fácil de recordar hay un número único que identifica a la otra persona.",
+    "explicacion": "Excelente. La **dirección IP** identifica de forma numérica y única a cada dispositivo o servidor; el **dominio** funciona como traductor para que las personas puedan abrir sitios sin memorizar números."
+  },
+  {
+    "id": "n2_pc_vs_servidor",
+    "nivel": 2,
+    "bloque": "De lo local a la web",
+    "tema": "Diferencias físicas y de software entre PC y servidor web",
+    "tipo": "opcion",
+    "pregunta": "¿Qué diferencia física y de software existe entre una computadora personal (PC) y un servidor web en un centro de datos?",
+    "opciones": [
+      {
+        "texto": "El servidor tiene una pantalla gigante y usa muchos programas gráficos para diseñar páginas.",
+        "correcta": false
+      },
+      {
+        "texto": "Físicamente el servidor es **plano, apilable, sin pantalla, con piezas duplicadas** para operar 24/7; en software corre sistemas **sin ventanas ni gráficas**, enfocados en seguridad y entregar datos.",
+        "correcta": true
+      },
+      {
+        "texto": "Son idénticos en hardware y software; la única diferencia es que el servidor se apaga por las noches.",
+        "correcta": false
+      }
+    ],
+    "pista": "Un centro de datos alberga cientos de servidores funcionando 24/7 sin fallar. ¿Necesitan monitor o ventanas gráficas, o priorizan redundancia, seguridad y entrega de datos?",
+    "explicacion": "Correcto. A diferencia de una PC cotidiana, un servidor web es plano, apilable, sin pantalla y con piezas duplicadas para operar **24/7**; su software prescinde de ventanas gráficas para concentrar recursos en **seguridad y entrega de datos**."
+  },
+  {
+    "id": "n3_caso_rutas_html",
+    "nivel": 3,
+    "bloque": "Conexión de conceptos",
+    "tema": "Rutas en el árbol + extensiones web + lectura secuencial HTML",
+    "tipo": "abierta",
+    "pregunta": "**Caso práctico 1:** Tu proyecto web tiene `index.html`, `styles.css` y `app.js` en la misma carpeta. Haces dos cambios: (1) creas una carpeta `css` y mueves ahí `styles.css` sin editar `index.html`, y (2) colocas un script al inicio del HTML antes de los elementos que intenta modificar.\n\nExplica con tus palabras **qué falla en cada caso y por qué**, conectando los conceptos de **árbol/ruta**, **función de `.css`** y **lectura secuencial de HTML**.",
+    "pista": "Asegúrate de responder las dos partes: (1) Al mover `.css` a otra carpeta, ¿qué cambia en el árbol jerárquico y qué parte visual se pierde? (2) Como el navegador lee HTML de arriba hacia abajo, ¿qué pasa si el script corre antes de que existan los elementos?",
+    "conceptosClave": [
+      {
+        "etiqueta": "Cambio de ruta / carpeta",
+        "palabras": ["ruta", "carpeta", "directorio", "arbol", "ubicacion", "encuentra"]
+      },
+      {
+        "etiqueta": "Diseño visual (.css)",
+        "palabras": ["css", "diseno", "visual", "estilo", "apariencia", "color"]
+      },
+      {
+        "etiqueta": "Lectura secuencial (arriba a abajo)",
+        "palabras": ["secuencial", "arriba", "abajo", "orden", "antes", "script", "js"]
+      }
+    ],
+    "explicacion": "**Conexión completa:** (1) Al mover `styles.css` a una subcarpeta cambia su **ruta** dentro del árbol jerárquico, por lo que el navegador no lo encuentra y se pierde el **diseño visual** (colores, márgenes, tipografía). (2) Como el navegador lee el HTML **de arriba hacia abajo de forma secuencial**, ejecutar un script antes de que existan las etiquetas que modifica provoca fallos en la interactividad (`.js`)."
+  },
+  {
+    "id": "n3_caso_publicacion",
+    "nivel": 3,
+    "bloque": "Conexión de conceptos",
+    "tema": "Flujo completo: local → GitHub → servidor 24/7 → IP y dominio",
+    "tipo": "abierta",
+    "pregunta": "**Caso práctico 2:** Tú y tu equipo terminaron en sus computadoras un sitio con `.html`, `.css`, `.js` y `.json`. Ahora quieren trabajar juntos sin perder cambios y lograr que cualquier persona en el mundo lo abra desde su celular.\n\nExplica el recorrido conectando: **GitHub**, **servidor/hosting**, y la relación entre **IP y dominio**.",
+    "pista": "Sigue la cadena: (1) ¿Cómo ayuda GitHub al equipo con sus cambios? (2) ¿Dónde viven los archivos para abrirse 24/7 desde cualquier dispositivo? (3) ¿Cómo encuentra el celular ese servidor sin escribir números?",
+    "conceptosClave": [
+      {
+        "etiqueta": "GitHub (versiones / colaboración)",
+        "palabras": ["github", "version", "colabora", "pisar", "historial", "equipo", "repositorio"]
+      },
+      {
+        "etiqueta": "Servidor / hosting (remoto 24/7)",
+        "palabras": ["servidor", "hosting", "24/7", "encendido", "nube", "remoto"]
+      },
+      {
+        "etiqueta": "Dominio traduce la IP",
+        "palabras": ["dominio", "ip", "url", "traduce", "numero", "direccion"]
+      }
+    ],
+    "explicacion": "**Conexión completa:** Primero suben el proyecto a **GitHub** para llevar control de versiones y colaborar sin pisar el código de nadie. Para que salga de sus discos locales y funcione para cualquiera, los archivos web (`.html`, `.css`, `.js`, `.json`) se alojan en un **servidor (hosting)** encendido 24/7. Finalmente, cuando alguien escribe el **dominio (URL)** en su celular, este traduce el nombre a la **dirección IP** única del servidor para descargar y mostrar la página."
+  }
+]

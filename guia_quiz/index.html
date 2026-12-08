@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor Interactivo · Repaso de Archivos y Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="chat-header">
+      <div class="header-info">
+        <div class="avatar" aria-hidden="true">AI</div>
+        <div>
+          <h1>Tutor de Repaso · Archivos y Web</h1>
+          <p class="subtitle">Guía interactiva previa al quiz</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="progress-label" class="progress-badge">Inicio</span>
+        <button id="btn-arch" class="btn-ghost" type="button" title="Ver cómo funciona esta página">
+          ¿Cómo está hecho?
+        </button>
+      </div>
+    </header>
+
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <main id="chat-messages" class="chat-messages" aria-live="polite"></main>
+
+    <footer id="controls" class="chat-controls"></footer>
+  </div>
+
+  <!-- Modal meta-pedagógico sobre las 4 extensiones web -->
+  <dialog id="arch-modal" class="arch-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Este chat es un ejemplo de tu temario</h2>
+        <button id="btn-close-modal" class="btn-close" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="modal-intro">
+        Si abres el repositorio en GitHub verás 4 archivos dentro de la misma carpeta. Cada extensión cumple una función distinta:
+      </p>
+      <ul class="arch-list">
+        <li><code>index.html</code> <strong>Estructura:</strong> crea la cabecera, el contenedor de mensajes y los botones.</li>
+        <li><code>styles.css</code> <strong>Diseño visual:</strong> define colores, burbujas de chat, tipografía y diseño adaptable.</li>
+        <li><code>app.js</code> <strong>Interactividad:</strong> lee tus respuestas, muestra pistas y calcula tu diagnóstico final.</li>
+        <li><code>dialogo.json</code> <strong>Datos (clave-valor):</strong> guarda todas las preguntas, pistas y conceptos clave.</li>
+      </ul>
+      <p class="modal-tip">
+        <strong>Reto mental:</strong> ¿qué pasaría si cambiaras el nombre de <code>styles.css</code> o lo movieras a otra carpeta sin actualizar la ruta en <code>index.html</code>?
+      </p>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
