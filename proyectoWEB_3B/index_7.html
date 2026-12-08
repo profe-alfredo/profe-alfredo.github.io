@@ -1,59 +1,118 @@
-<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratorio STEM | MRU</title>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Coach de IA | Tu bienestar, a tu ritmo</title>
+ <style>
+   :root{--verde:#167c63;--verde2:#dff5ec;--oscuro:#173b35;--fondo:#f5faf7;--texto:#263b36;--blanco:#fff;--acento:#f2b84b}
+   *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55}
+   header{background:linear-gradient(120deg,#123f36,#168267);color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+   .logo{font-size:1.35rem;font-weight:800;letter-spacing:.3px}.logo span{color:#b9f2d9}
+   nav a{color:white;text-decoration:none;margin-left:18px;font-weight:600}
+   .hero{padding:64px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;background:linear-gradient(135deg,#e9f8f0,#f7fbf8)}
+   h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:0 0 18px;color:var(--oscuro)}
+   .hero p{font-size:1.12rem;max-width:620px}.pill{display:inline-block;background:#c9efdd;color:#12644e;border-radius:30px;padding:7px 13px;font-weight:700;font-size:.85rem}
+   .hero-card,.panel,.feature{background:white;border-radius:20px;padding:25px;box-shadow:0 10px 30px #173b3512}
+   .hero-card{border:1px solid #d7eee2}.hero-card .big{font-size:3.2rem}
+   .btn{border:0;border-radius:12px;background:var(--verde);color:white;padding:13px 20px;font-weight:700;cursor:pointer;font-size:1rem}
+   .btn:hover{background:#105e4b;transform:translateY(-1px)}.btn.secondary{background:#e7f4ed;color:#145e4c}
+   section{padding:54px 7%}h2{font-size:2rem;color:var(--oscuro);margin:0 0 10px}.intro{max-width:720px;margin:0 0 25px;color:#587068}
+   .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature h3{color:var(--verde);margin:8px 0}
+   .icon{font-size:2rem}.demo{background:#eaf6ef}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+   label{display:block;font-weight:700;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cbded4;border-radius:10px;font-size:1rem;background:white}
+   .chat{background:#f7fbf8;border:1px solid #d9e9df;border-radius:15px;padding:16px;min-height:180px}
+   .bubble{padding:11px 14px;border-radius:14px;margin:8px 0;max-width:95%}.bot{background:#e1f4e9}.user{background:#dce9ff;margin-left:auto}
+   .routine{background:white;border-radius:13px;padding:13px;margin:10px 0;border-left:4px solid var(--verde)}
+   .muted{font-size:.9rem;color:#6c8179}.hidden{display:none}
+   footer{background:#123f36;color:#e7fff3;padding:25px 7%;text-align:center}
+   @media(max-width:760px){.hero,.demo-grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}nav a{margin:0 10px 0 0}}
+ </style>
 </head>
-
-
 <body>
-    <header>
-        <h1>Coach de IA</h1>
-        <p> plan de alimentación y entrenamiento ideal para alcanzar tu mejor versión. 💪</p>
-    </header>
-
-
-    <main>
-        <section>
-            <h2>¿Qué es el movimiento rectilíneo uniforme?</h2>
-
-
-            <p>
-                El movimiento rectilíneo uniforme (MRU) ocurre cuando
-                un objeto se desplaza en línea recta con velocidad
-                constante.
-            </p>
-        </section>
-
-
-        <section>
-            <h2>La relación entre distancia, velocidad y tiempo</h2>
-
-
-            <p>
-                Si conocemos la velocidad de un objeto y el tiempo
-                durante el cual se mueve, podemos calcular la
-                distancia recorrida.
-            </p>
-
-
-            <p>d = v × t</p>
-
-
-            <p>
-              Una aplicación cotidiana del MRU pueden ser las escaleras eléctricas de un centro comercial, que se mueven a velocidad constante.
-            </p>
-        </section>
-
-
-
-
-    </main>
-
-
-    <footer>
-        <p>Proyecto educativo de Física y tecnología.</p>
-    </footer>
+<header>
+ <div class="logo">🌿 Coach <span>de IA</span></div>
+ <nav><a href="#beneficios">Beneficios</a><a href="#demo">Prueba la demo</a></nav>
+</header>
+<main>
+ <div class="hero">
+   <div>
+     <span class="pill">Bienestar al alcance de todos</span>
+     <h1>Tu cambio comienza con un paso.</h1>
+     <p>Un asistente digital que te ayuda a organizar rutinas de ejercicio y hábitos de alimentación de acuerdo con tus objetivos, sin el costo de un entrenador personal.</p>
+     <a href="#demo"><button class="btn">Crear mi plan de ejemplo</button></a>
+   </div>
+   <div class="hero-card">
+     <div class="big">🏃‍♀️💚</div>
+     <h3>Avanza a tu ritmo</h3>
+     <p>Rutinas diarias, orientación sencilla y motivación para construir hábitos saludables.</p>
+     <span class="pill">Gratis en esta propuesta</span>
+   </div>
+ </div>
+ <section id="beneficios">
+   <h2>¿Qué ofrece Coach de IA?</h2>
+   <p class="intro">La propuesta busca acercar orientación básica de bienestar a personas que desean empezar a cuidarse y no pueden pagar un coach personal.</p>
+   <div class="features">
+     <article class="feature"><div class="icon">💬</div><h3>Chat con el coach</h3><p>El usuario conversa con un asistente que toma en cuenta sus metas y preferencias.</p></article>
+     <article class="feature"><div class="icon">📅</div><h3>Rutinas diarias</h3><p>Una nueva propuesta de ejercicios para cada día, con indicaciones fáciles de seguir.</p></article>
+     <article class="feature"><div class="icon">🥗</div><h3>Hábitos de alimentación</h3><p>Ideas generales de comidas equilibradas para acompañar la actividad física.</p></article>
+   </div>
+ </section>
+ <section class="demo" id="demo">
+   <h2>Prueba una demostración</h2>
+   <p class="intro">Completa los datos de ejemplo y recibe una rutina demostrativa. Esta página no guarda ni envía tu información.</p>
+   <div class="demo-grid">
+     <div class="panel">
+       <h3>Tu perfil</h3>
+       <form id="profileForm">
+         <label for="nombre">Nombre</label><input id="nombre" required placeholder="¿Cómo te llamas?">
+         <label for="peso">Peso (kg)</label><input id="peso" type="number" min="1" max="350" required placeholder="Ej. 65">
+         <label for="altura">Altura (cm)</label><input id="altura" type="number" min="50" max="250" required placeholder="Ej. 165">
+         <label for="meta">¿Qué deseas lograr?</label>
+         <select id="meta"><option>Mejorar mi condición física</option><option>Ganar fuerza</option><option>Crear el hábito de ejercitarme</option><option>Trabajar en mi bienestar general</option></select>
+         <button class="btn" type="submit" style="margin-top:18px;width:100%">Generar mi rutina</button>
+       </form>
+     </div>
+     <div class="panel">
+       <h3>Tu coach virtual</h3>
+       <div class="chat" id="chat" aria-live="polite">
+         <div class="bubble bot">¡Hola! Soy tu Coach de IA de demostración. Completa tu perfil para mostrarte un plan de ejemplo. 🌱</div>
+       </div>
+       <div id="plan" class="hidden">
+         <h3>Rutina de hoy</h3>
+         <div class="routine"><strong>1. Calentamiento — 5 min</strong><br><span class="muted">Marcha suave en el mismo lugar y movilidad de hombros.</span></div>
+         <div class="routine"><strong>2. Sentadillas a una silla — 2 series de 8</strong><br><span class="muted">Baja lentamente hasta tocar la silla y vuelve a subir.</span></div>
+         <div class="routine"><strong>3. Marcha en el lugar — 3 min</strong><br><span class="muted">Mantén un ritmo cómodo y respira con normalidad.</span></div>
+         <div class="routine"><strong>4. Estiramiento suave — 5 min</strong><br><span class="muted">Estira sin rebotes y sin llegar al dolor.</span></div>
+         <p><strong>Idea de alimentación:</strong> procura incluir verduras, una fuente de proteína, cereal o tubérculo y agua simple en tus comidas.</p>
+         <button class="btn secondary" id="completeBtn" type="button">Terminé mi rutina</button>
+       </div>
+     </div>
+   </div>
+   <p class="muted">Aviso: demostración educativa, no sustituye asesoría médica, nutricional ni entrenamiento profesional. Adapta la actividad a tu condición y detente si sientes dolor, mareo o malestar.</p>
+ </section>
+</main>
+<footer>Coach de IA · Una herramienta para acompañar hábitos saludables.</footer>
+<script>
+ const form = document.getElementById('profileForm');
+ const chat = document.getElementById('chat');
+ const plan = document.getElementById('plan');
+ form.addEventListener('submit', function(event){
+   event.preventDefault();
+   const nombre = document.getElementById('nombre').value.trim();
+   const meta = document.getElementById('meta').value;
+   chat.innerHTML = `<div class="bubble user">Hola, soy ${escapeHTML(nombre)}. Mi objetivo es: ${escapeHTML(meta)}.</div>
+     <div class="bubble bot">¡Mucho gusto, ${escapeHTML(nombre)}! 💚 Preparé una rutina suave de ejemplo. Puedes repetir el proceso otro día para revisar tu plan. Recuerda avanzar a tu ritmo.</div>`;
+   plan.classList.remove('hidden');
+ });
+ document.getElementById('completeBtn').addEventListener('click', function(){
+   chat.innerHTML += '<div class="bubble bot">¡Buen trabajo! 🎉 Terminaste esta rutina de demostración. Descansa, hidrátate y vuelve mañana para una nueva sesión.</div>';
+   this.textContent = 'Rutina completada ✓';
+   this.disabled = true;
+ });
+ function escapeHTML(value){
+   return value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ }
+</script>
 </body>
 </html>
+
