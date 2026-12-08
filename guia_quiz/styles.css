@@ -482,3 +482,170 @@ body {
   .app-shell { height: 100dvh; border-radius: 0; border: none; }
   .msg { max-width: 92%; }
 }
+
+/* --- Ticket de salida --- */
+.chat-controls {
+  max-height: 48dvh;
+  overflow-y: auto;
+}
+
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+}
+
+.ticket-form input,
+.ticket-form textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.ticket-form textarea {
+  min-height: 62px;
+  resize: vertical;
+}
+
+.ticket-form input:focus,
+.ticket-form textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+.msg.ticket-bubble {
+  max-width: 96%;
+  width: 100%;
+  background: var(--surface);
+  border: 2px dashed var(--primary);
+}
+
+.ticket-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.ticket-top h3 {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.ticket-folio {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.ticket-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.ticket-section {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.ticket-section h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.ticket-quote {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--primary);
+  padding: 7px 10px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.87rem;
+  margin-top: 4px;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 11px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-success:hover {
+  filter: brightness(0.95);
+}
+
+/* Vista exclusiva para imprimir / guardar como PDF */
+.print-only {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .ticket-form-row,
+  .ticket-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: #fff;
+    padding: 0;
+    display: block;
+    min-height: auto;
+  }
+
+  .app-shell,
+  .arch-modal {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .print-ticket-sheet {
+    border: 2px solid #0f172a;
+    border-radius: 12px;
+    padding: 20px;
+  }
+}

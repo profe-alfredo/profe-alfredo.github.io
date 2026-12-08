@@ -7,15 +7,18 @@ const archModal = document.getElementById("arch-modal");
 const estado = {
   banco: [],
   cola: [],
+  modoEtiqueta: "",
   indice: 0,
   intentos: 0,
-  resultados: new Map() // id -> { bloque, tema, estado: "dominado" | "repasar", pregunta }
+  inicioSesion: null,
+  resultados: new Map(), // id -> { bloque, tema, estado: "dominado" | "repasar", item }
+  respuestasAbiertas: new Map() // id -> { tema, texto, encontrados, faltantes }
 };
 
 // --- Utilidades de texto y seguridad ---
 
 function escapeHTML(str) {
-  return str
+  return String(str)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -23,7 +26,6 @@ function escapeHTML(str) {
     .replaceAll("'", "&#39;");
 }
 
-// Formatea **negritas** y `codigo` en mensajes del tutor sin permitir HTML arbitrario
 function formatearTextoTutor(texto) {
   const seguro = escapeHTML(texto);
   return seguro
@@ -37,6 +39,24 @@ function normalizar(texto) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
+}
+
+function generarFolio(semilla) {
+  let hash = 2166136261;
+  for (let i = 0; i < semilla.length; i++) {
+    hash ^= semilla.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const codigo = (hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+  return `TK-${codigo}`;
+}
+
+function formatearDuracion(inicioMs) {
+  if (!inicioMs) return "—";
+  const segundos = Math.max(1, Math.round((Date.now() - inicioMs) / 1000));
+  const min = Math.floor(segundos / 60);
+  const seg = segundos % 60;
+  return min > 0 ? `${min} min ${seg} s` : `${seg} s`;
 }
 
 function scrollAlFinal() {
@@ -64,7 +84,7 @@ function agregarMensaje({ autor = "tutor", tipo = "", etiqueta = "", html = "", 
   return div;
 }
 
-function mostrarEscribiendo(ms = 360) {
+function mostrarEscribiendo(ms = 340) {
   return new Promise((resolve) => {
     const burbuja = document.createElement("div");
     burbuja.className = "msg tutor typing";
@@ -105,7 +125,7 @@ async function iniciarApp() {
       tipo: "hint",
       etiqueta: "Aviso técnico",
       html: formatearTextoTutor(
-        "No se pudo cargar `dialogo.json`. Si abriste `index.html` con doble clic desde tu computadora (`file://`), el navegador bloquea `fetch()` por seguridad.\n\n**Solución:** súbelo a GitHub Pages o ábrelo con un servidor local (por ejemplo, Live Server o `python3 -m http.server`)."
+        "No se pudo cargar `dialogo.json`. Si abriste `index.html` con doble clic desde tu computadora (`file://`), el navegador bloquea `fetch()` por seguridad.\n\n**Solución:** súbelo a GitHub Pages o ábrelo con un servidor local (`python3 -m http.server`)."
       )
     });
   }
@@ -115,16 +135,19 @@ async function mostrarBienvenida() {
   chatMessages.innerHTML = "";
   controls.innerHTML = "";
   estado.cola = [];
+  estado.modoEtiqueta = "";
   estado.indice = 0;
+  estado.inicioSesion = null;
   estado.resultados.clear();
+  estado.respuestasAbiertas.clear();
   actualizarProgreso();
 
-  await mostrarEscribiendo(280);
+  await mostrarEscribiendo(260);
   agregarMensaje({
     autor: "tutor",
     etiqueta: "Bienvenida",
     html: formatearTextoTutor(
-      "Hola. Vamos a repasar los temas del quiz conectando lo que ocurre en tu computadora con cómo funciona internet.\n\nSi te equivocas, **no pasa nada**: primero te daré una pista para que lo deduzcas tú mismo. ¿Cómo prefieres empezar?"
+      "Hola. Vamos a repasar los temas del quiz conectando lo que ocurre en tu computadora con cómo funciona internet.\n\nSi te equivocas, **no pasa nada**: primero te daré una pista para que lo deduzcas tú mismo. Al terminar podrás generar tu **ticket de salida** para entregarlo en Classroom. ¿Cómo prefieres empezar?"
     )
   });
 
@@ -155,14 +178,19 @@ async function seleccionarModo(modo, etiquetaBoton) {
 
   if (modo === "completo") {
     estado.cola = [...estado.banco];
+    estado.modoEtiqueta = "Recorrido completo (Niveles 1–3)";
   } else if (modo === "base") {
     estado.cola = estado.banco.filter((p) => p.nivel <= 2);
+    estado.modoEtiqueta = "Conceptos base (Niveles 1–2)";
   } else if (modo === "conexion") {
     estado.cola = estado.banco.filter((p) => p.nivel === 3);
+    estado.modoEtiqueta = "Casos integradores (Nivel 3)";
   }
 
   estado.indice = 0;
+  estado.inicioSesion = Date.now();
   estado.resultados.clear();
+  estado.respuestasAbiertas.clear();
   lanzarPreguntaActual();
 }
 
@@ -198,7 +226,7 @@ function renderizarOpciones(item) {
   const grid = document.createElement("div");
   grid.className = "options-grid";
 
-  item.opciones.forEach((op, idx) => {
+  item.opciones.forEach((op) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn-option";
@@ -215,7 +243,6 @@ async function evaluarOpcion(item, opcion, botonElegido, grid) {
   agregarMensaje({ autor: "student", html: formatearTextoTutor(opcion.texto) });
 
   if (opcion.correcta) {
-    // Bloquear botones y registrar resultado
     grid.querySelectorAll("button").forEach((b) => (b.disabled = true));
     const dominado = estado.intentos === 1;
     estado.resultados.set(item.id, {
@@ -225,7 +252,7 @@ async function evaluarOpcion(item, opcion, botonElegido, grid) {
       item
     });
 
-    await mostrarEscribiendo(300);
+    await mostrarEscribiendo(280);
     agregarMensaje({
       autor: "tutor",
       tipo: "success",
@@ -238,7 +265,7 @@ async function evaluarOpcion(item, opcion, botonElegido, grid) {
     botonElegido.disabled = true;
 
     if (estado.intentos === 1) {
-      await mostrarEscribiendo(300);
+      await mostrarEscribiendo(280);
       agregarMensaje({
         autor: "tutor",
         tipo: "hint",
@@ -255,7 +282,7 @@ async function evaluarOpcion(item, opcion, botonElegido, grid) {
       });
 
       const correcta = item.opciones.find((o) => o.correcta);
-      await mostrarEscribiendo(300);
+      await mostrarEscribiendo(280);
       agregarMensaje({
         autor: "tutor",
         tipo: "hint",
@@ -298,7 +325,7 @@ function renderizarControlAbierto(item) {
 
   btnPista.addEventListener("click", async () => {
     btnPista.disabled = true;
-    await mostrarEscribiendo(250);
+    await mostrarEscribiendo(240);
     agregarMensaje({
       autor: "tutor",
       tipo: "hint",
@@ -307,7 +334,7 @@ function renderizarControlAbierto(item) {
     });
   });
 
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     const texto = textarea.value.trim();
     if (texto.length < 15) {
@@ -334,6 +361,14 @@ async function evaluarRespuestaAbierta(item, texto) {
     else faltantes.push(concepto.etiqueta);
   });
 
+  // Guardar evidencia de la respuesta abierta para el ticket de salida
+  estado.respuestasAbiertas.set(item.id, {
+    tema: item.tema,
+    texto,
+    encontrados,
+    faltantes
+  });
+
   const badgesHTML = `
     <div class="concept-list">
       ${encontrados.map((c) => `<span class="concept-pill ok">✓ ${escapeHTML(c)}</span>`).join("")}
@@ -341,7 +376,6 @@ async function evaluarRespuestaAbierta(item, texto) {
     </div>
   `;
 
-  // Si conectó todos los conceptos clave
   if (faltantes.length === 0) {
     estado.resultados.set(item.id, {
       bloque: item.bloque,
@@ -350,7 +384,7 @@ async function evaluarRespuestaAbierta(item, texto) {
       item
     });
 
-    await mostrarEscribiendo(350);
+    await mostrarEscribiendo(320);
     agregarMensaje({
       autor: "tutor",
       tipo: "success",
@@ -361,9 +395,8 @@ async function evaluarRespuestaAbierta(item, texto) {
     return;
   }
 
-  // Primer intento incompleto: andamiaje
   if (estado.intentos === 1) {
-    await mostrarEscribiendo(350);
+    await mostrarEscribiendo(320);
     const feedback =
       encontrados.length > 0
         ? "Vas muy bien con lo que ya mencionaste. Completa tu respuesta integrando los conceptos marcados en rojo:"
@@ -378,7 +411,6 @@ async function evaluarRespuestaAbierta(item, texto) {
     return;
   }
 
-  // Segundo intento: mostrar explicación modelo y marcar según desempeño
   const casiCompleto = faltantes.length === 1 && encontrados.length >= 2;
   estado.resultados.set(item.id, {
     bloque: item.bloque,
@@ -387,7 +419,7 @@ async function evaluarRespuestaAbierta(item, texto) {
     item
   });
 
-  await mostrarEscribiendo(350);
+  await mostrarEscribiendo(320);
   agregarMensaje({
     autor: "tutor",
     tipo: casiCompleto ? "success" : "hint",
@@ -410,18 +442,25 @@ function mostrarBotonContinuar() {
   });
 }
 
-// --- Diagnóstico final ---
+// --- Diagnóstico final y Ticket de Salida ---
+
+function obtenerMetricas() {
+  const lista = Array.from(estado.resultados.values());
+  const dominados = lista.filter((r) => r.estado === "dominado");
+  const porRepasar = lista.filter((r) => r.estado === "repasar");
+  const total = lista.length;
+  const porcentaje = total > 0 ? Math.round((dominados.length / total) * 100) : 0;
+  return { lista, dominados, porRepasar, total, porcentaje };
+}
 
 async function mostrarResumenFinal() {
   progressLabel.textContent = "Completado";
   progressFill.style.width = "100%";
   controls.innerHTML = "";
 
-  const lista = Array.from(estado.resultados.values());
-  const dominados = lista.filter((r) => r.estado === "dominado");
-  const porRepasar = lista.filter((r) => r.estado === "repasar");
+  const { dominados, porRepasar } = obtenerMetricas();
 
-  await mostrarEscribiendo(400);
+  await mostrarEscribiendo(360);
 
   const htmlResumen = `
     <div class="summary-card">
@@ -453,29 +492,295 @@ async function mostrarResumenFinal() {
     html: htmlResumen
   });
 
+  renderizarAccionesCierre(porRepasar, true);
+}
+
+function renderizarAccionesCierre(porRepasar, permitirGenerarTicket) {
+  const btnTicket = permitirGenerarTicket
+    ? `<button id="btn-ticket" class="btn-success" type="button">Generar ticket de salida (Classroom)</button>`
+    : "";
+
   const btnRepasar =
     porRepasar.length > 0
-      ? `<button id="btn-weak" class="btn-primary" type="button">Repasar solo mis ${porRepasar.length} puntos pendientes</button>`
+      ? `<button id="btn-weak" class="btn-primary" type="button">Repasar mis ${porRepasar.length} puntos pendientes</button>`
       : "";
 
   controls.innerHTML = `
     <div class="btn-row">
+      ${btnTicket}
       ${btnRepasar}
       <button id="btn-restart" class="btn-secondary" type="button">Volver al menú inicial</button>
     </div>
   `;
 
+  if (permitirGenerarTicket) {
+    document.getElementById("btn-ticket").addEventListener("click", mostrarFormularioTicket);
+  }
+
   if (porRepasar.length > 0) {
-    document.getElementById("btn-weak").addEventListener("click", () => {
-      agregarMensaje({ autor: "student", html: "Quiero repasar mis puntos pendientes" });
-      estado.cola = porRepasar.map((r) => r.item);
-      estado.indice = 0;
-      estado.resultados.clear();
-      lanzarPreguntaActual();
-    });
+    document.getElementById("btn-weak").addEventListener("click", () => iniciarRepasoPendientes(porRepasar));
   }
 
   document.getElementById("btn-restart").addEventListener("click", mostrarBienvenida);
+}
+
+function iniciarRepasoPendientes(porRepasar) {
+  agregarMensaje({ autor: "student", html: "Quiero repasar mis puntos pendientes" });
+  estado.cola = porRepasar.map((r) => r.item);
+  estado.modoEtiqueta = "Repaso focalizado de pendientes";
+  estado.indice = 0;
+  estado.inicioSesion = Date.now();
+  estado.resultados.clear();
+  estado.respuestasAbiertas.clear();
+  lanzarPreguntaActual();
+}
+
+async function mostrarFormularioTicket() {
+  agregarMensaje({ autor: "student", html: "Quiero generar mi ticket de salida" });
+  await mostrarEscribiendo(240);
+
+  agregarMensaje({
+    autor: "tutor",
+    etiqueta: "Ticket de salida",
+    html: formatearTextoTutor(
+      "Completa tus datos y una **reflexión corta** para emitir tu comprobante de repaso. Podrás copiarlo, descargarlo en `.txt` o guardarlo en **PDF** para subirlo a Google Classroom."
+    )
+  });
+
+  controls.innerHTML = `
+    <form id="ticket-form" class="ticket-form">
+      <div class="ticket-form-row">
+        <input id="tk-nombre" type="text" placeholder="Nombre completo (Apellido y Nombre)" required />
+        <input id="tk-grupo" type="text" placeholder="Grupo (ej. 3°A)" required />
+      </div>
+      <textarea id="tk-reflexion" placeholder="Reflexión de salida: ¿Qué concepto te quedó más claro hoy o cuál necesitas repasar antes del quiz?" required></textarea>
+      <div class="btn-row">
+        <button type="submit" class="btn-success">Emitir ticket de salida</button>
+        <button type="button" id="tk-cancelar" class="btn-secondary">Cancelar</button>
+      </div>
+    </form>
+  `;
+
+  const inputNombre = document.getElementById("tk-nombre");
+  inputNombre.focus();
+
+  document.getElementById("tk-cancelar").addEventListener("click", () => {
+    const { porRepasar } = obtenerMetricas();
+    renderizarAccionesCierre(porRepasar, true);
+  });
+
+  document.getElementById("ticket-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nombre = inputNombre.value.trim();
+    const grupo = document.getElementById("tk-grupo").value.trim();
+    const reflexion = document.getElementById("tk-reflexion").value.trim();
+    if (!nombre || !grupo || reflexion.length < 10) {
+      document.getElementById("tk-reflexion").placeholder =
+        "Escribe una reflexión breve de al menos una oración completa...";
+      return;
+    }
+    emitirTicket({ nombre, grupo, reflexion });
+  });
+}
+
+function construirDatosTicket({ nombre, grupo, reflexion }) {
+  const { dominados, porRepasar, total, porcentaje } = obtenerMetricas();
+  const fecha = new Date().toLocaleString("es-MX", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+  const duracion = formatearDuracion(estado.inicioSesion);
+  const abiertas = Array.from(estado.respuestasAbiertas.values());
+  const semilla = `${nombre}|${grupo}|${estado.modoEtiqueta}|${dominados.length}/${total}|${fecha}|${reflexion}`;
+  const folio = generarFolio(semilla);
+
+  return {
+    folio,
+    nombre,
+    grupo,
+    reflexion,
+    fecha,
+    duracion,
+    modo: estado.modoEtiqueta,
+    dominados,
+    porRepasar,
+    total,
+    porcentaje,
+    abiertas
+  };
+}
+
+function construirHTMLTicket(t) {
+  const bloquePendientes =
+    t.porRepasar.length > 0
+      ? `<ul class="summary-list">${t.porRepasar
+          .map((r) => `<li><strong>${escapeHTML(r.bloque)}:</strong> ${escapeHTML(r.tema)}</li>`)
+          .join("")}</ul>`
+      : `<p>Ninguno: completó todos los retos sin necesidad de pistas.</p>`;
+
+  const bloqueAbiertas =
+    t.abiertas.length > 0
+      ? `<div class="ticket-section">
+           <h4>Evidencia de conexión de conceptos (Nivel 3)</h4>
+           ${t.abiertas
+             .map(
+               (a) => `
+                 <div class="ticket-quote">
+                   <strong>${escapeHTML(a.tema)}:</strong><br>
+                   ${escapeHTML(a.texto)}
+                 </div>
+               `
+             )
+             .join("")}
+         </div>`
+      : "";
+
+  return `
+    <div class="ticket-card">
+      <div class="ticket-top">
+        <div>
+          <h3>Ticket de Salida · Repaso Archivos y Web</h3>
+          <span class="subtitle">${escapeHTML(t.modo)}</span>
+        </div>
+        <span class="ticket-folio">${escapeHTML(t.folio)}</span>
+      </div>
+
+      <div class="ticket-meta">
+        <div><strong>Estudiante:</strong> ${escapeHTML(t.nombre)}</div>
+        <div><strong>Grupo:</strong> ${escapeHTML(t.grupo)}</div>
+        <div><strong>Fecha:</strong> ${escapeHTML(t.fecha)}</div>
+        <div><strong>Tiempo:</strong> ${escapeHTML(t.duracion)}</div>
+        <div><strong>Dominados a la primera:</strong> ${t.dominados.length} de ${t.total} (${t.porcentaje}%)</div>
+        <div><strong>Resueltos con apoyo:</strong> ${t.porRepasar.length}</div>
+      </div>
+
+      <div class="ticket-section">
+        <h4>Reflexión personal del estudiante</h4>
+        <div class="ticket-quote">${escapeHTML(t.reflexion)}</div>
+      </div>
+
+      <div class="ticket-section">
+        <h4>Temas recomendados para repasar antes del quiz</h4>
+        ${bloquePendientes}
+      </div>
+
+      ${bloqueAbiertas}
+    </div>
+  `;
+}
+
+function construirTextoTicket(t) {
+  const lineas = [
+    "==========================================",
+    "   TICKET DE SALIDA · REPASO ARCHIVOS Y WEB",
+    "==========================================",
+    `Folio: ${t.folio}`,
+    `Estudiante: ${t.nombre}`,
+    `Grupo: ${t.grupo}`,
+    `Fecha: ${t.fecha}`,
+    `Modalidad: ${t.modo}`,
+    `Tiempo de repaso: ${t.duracion}`,
+    `Desempeño: ${t.dominados.length}/${t.total} dominados a la primera (${t.porcentaje}%)`,
+    `Resueltos con pista/apoyo: ${t.porRepasar.length}`,
+    "",
+    "--- REFLEXIÓN DEL ESTUDIANTE ---",
+    t.reflexion,
+    "",
+    "--- TEMAS POR REPASAR ANTES DEL QUIZ ---",
+    ...(t.porRepasar.length > 0
+      ? t.porRepasar.map((r) => `- ${r.bloque}: ${r.tema}`)
+      : ["- Ninguno (dominio completo en la sesión)."])
+  ];
+
+  if (t.abiertas.length > 0) {
+    lineas.push("", "--- RESPUESTAS DE CONEXIÓN (NIVEL 3) ---");
+    t.abiertas.forEach((a, i) => {
+      lineas.push(`${i + 1}. ${a.tema}`);
+      lineas.push(`   Respuesta: ${a.texto}`);
+      lineas.push(`   Conceptos logrados: ${a.encontrados.join(", ") || "Ninguno"}`);
+    });
+  }
+
+  lineas.push("==========================================");
+  return lineas.join("\n");
+}
+
+function emitirTicket(datosAlumno) {
+  const ticket = construirDatosTicket(datosAlumno);
+  const htmlTicket = construirHTMLTicket(ticket);
+  const textoPlano = construirTextoTicket(ticket);
+
+  // Mostrar tarjeta del ticket dentro del chat
+  agregarMensaje({
+    autor: "tutor",
+    tipo: "ticket-bubble",
+    html: htmlTicket
+  });
+
+  // Preparar hoja oculta para impresión / Guardar como PDF
+  let hojaImpresion = document.getElementById("ticket-impresion");
+  if (!hojaImpresion) {
+    hojaImpresion = document.createElement("section");
+    hojaImpresion.id = "ticket-impresion";
+    hojaImpresion.className = "print-only";
+    document.body.appendChild(hojaImpresion);
+  }
+  hojaImpresion.innerHTML = `<div class="print-ticket-sheet">${htmlTicket}</div>`;
+
+  // Controles de entrega para Classroom
+  const btnRepasar =
+    ticket.porRepasar.length > 0
+      ? `<button id="btn-weak-after" class="btn-secondary" type="button">Repasar mis ${ticket.porRepasar.length} pendientes</button>`
+      : "";
+
+  controls.innerHTML = `
+    <div class="btn-row">
+      <button id="btn-copy-tk" class="btn-primary" type="button">Copiar texto (Classroom)</button>
+      <button id="btn-dl-tk" class="btn-success" type="button">Descargar .txt</button>
+      <button id="btn-pdf-tk" class="btn-secondary" type="button">Guardar en PDF / Imprimir</button>
+    </div>
+    <div class="btn-row">
+      ${btnRepasar}
+      <button id="btn-restart-after" class="btn-secondary" type="button">Volver al menú inicial</button>
+    </div>
+  `;
+
+  document.getElementById("btn-copy-tk").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(textoPlano);
+    } catch {
+      const temp = document.createElement("textarea");
+      temp.value = textoPlano;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+    }
+    btn.textContent = "¡Copiado al portapapeles!";
+    setTimeout(() => (btn.textContent = "Copiar texto (Classroom)"), 2200);
+  });
+
+  document.getElementById("btn-dl-tk").addEventListener("click", () => {
+    const slug = normalizar(ticket.nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "estudiante";
+    const blob = new Blob([textoPlano], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = `ticket-salida-${slug}-${ticket.folio}.txt`;
+    enlace.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("btn-pdf-tk").addEventListener("click", () => window.print());
+
+  if (ticket.porRepasar.length > 0) {
+    document.getElementById("btn-weak-after").addEventListener("click", () => {
+      iniciarRepasoPendientes(ticket.porRepasar);
+    });
+  }
+
+  document.getElementById("btn-restart-after").addEventListener("click", mostrarBienvenida);
 }
 
 // --- Modal de arquitectura ---
