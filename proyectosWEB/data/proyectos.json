@@ -84,10 +84,10 @@
   },
 
   {
-    "id": "proyecto-13",
+    "id": "proyecto-13-A",
     "titulo": "Página WEB Proyecto",
     "estudiantes": "Arantza",
-    "estudiantes": "Estudiante 7 - Preparatoria",
+    "equipo": "Estudiante 7 - Preparatoria",
     "categoria": "3A",
     "etiquetaCategoria": "HTML WEB / Proyecto",
     "descripcion": "Primer diseño de página web para proyecto comunitario",
@@ -98,7 +98,7 @@
   {
     "id": "proyecto-14-A",
     "titulo": "OYDM",
-    "estudiantes": "Valeria",
+    "estudiantes": "Valeria C",
     "equipo": "Equipo 5 / Preparatoria3A",
     "categoria": "3A",
     "etiquetaCategoria": "PROYECTOS / 3A",
@@ -127,7 +127,7 @@
     "categoria": "3A",
     "etiquetaCategoria": "HTML / Proyecto web",
     "descripcion": "Jóvenes triunfan en su carrera y consiguen oportunidades reales en la industria.",
-    "url_local": "/proyectoWEB_3A/index_16.html",
+    "url_local": "/proyectoWEB_3A/Index_16.html",
     "url_drive": "https://drive.google.com/file/d/1YsbABqbF-im_6bnMY6MBdKX2Vo-lfjK4/view?usp=drive_link"
   },
 
