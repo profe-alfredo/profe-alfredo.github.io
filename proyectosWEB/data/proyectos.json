@@ -181,11 +181,12 @@
   },
 
   {
-    "id": "proyecto-21",
+    "id": "proyecto-21-A",
     "titulo": "Durango: Campos de Futbol",
     "estudiantes": "Kash F",
-    "categoria": "Proyectos",
-    "etiquetaCategoria": "3A",
+    "equipo": "EQUIPO1/PREPARATORIA3A",
+    "categoria": "3A",
+    "etiquetaCategoria": "HTML / proyecto web",
     "descripcion": "Trabajamos por espacios deportivos limpios, seguros y de calidad para toda la comunidad.",
     "url_local": "/proyectoWEB_3A/index_21.html",
     "url_drive": ""
